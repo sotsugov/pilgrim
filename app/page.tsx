@@ -1,29 +1,27 @@
 'use client';
 
-import { Button } from '@/components/ui/button';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
+import { ViewTransition } from 'react';
+import { Arrow } from '@/components/icons';
 import { useSessionStore } from '@/store/session-store';
 
 export default function Home() {
-  const router = useRouter();
-  const clearSession = useSessionStore((state) => state.clearSession);
-
-  const handleNewGame = () => {
-    clearSession();
-    router.push('/game');
-  };
+  const sessionId = useSessionStore((state) => state.sessionId);
 
   return (
-    <div className="flex flex-col gap-8 items-center justify-center text-center">
-      <div className="bg-linear-to-br from-muted-foreground to-foreground bg-clip-text text-7xl font-bold tracking-[-0.02em] text-transparent drop-shadow-xs">
-        Pilgrim
+    <ViewTransition default="none" exit="depart">
+      <div className="intro">
+        <h1>Pilgrim</h1>
+        <p>
+          You wake in a cell with the water rising.
+          <br />
+          Somebody is watching.
+        </p>
+        <Link className="action" href="/game">
+          {sessionId ? 'Continue' : 'Begin'}
+          <Arrow />
+        </Link>
       </div>
-      <div className="text-xl text-muted-foreground">
-        You wake in a cell with the water rising. Somebody is watching.
-      </div>
-      <Button size="lg" onClick={handleNewGame}>
-        Begin
-      </Button>
-    </div>
+    </ViewTransition>
   );
 }
