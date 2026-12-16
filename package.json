@@ -13,14 +13,11 @@
     "seed:act1": "bun run ./scripts/migrate-destinations.mjs"
   },
   "dependencies": {
-    "@radix-ui/react-separator": "^1.2.3",
-    "clsx": "^2.1.1",
     "convex": "^1.51.2",
     "next": "^16.5.2",
     "next-themes": "^0.4.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "tailwind-merge": "^3.7.3",
     "zustand": "^5.1.0"
   },
   "devDependencies": {

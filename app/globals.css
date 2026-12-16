@@ -4,22 +4,7 @@
 
 @theme inline {
   --font-sans: var(--font-inter), sans-serif;
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--background);
-  --color-card-foreground: var(--foreground);
-  --color-primary: var(--foreground);
-  --color-primary-foreground: var(--background);
-  --color-secondary: var(--surface);
-  --color-secondary-foreground: var(--foreground);
-  --color-muted: var(--surface);
-  --color-muted-foreground: var(--muted);
-  --color-accent: var(--surface);
-  --color-accent-foreground: var(--foreground);
-  --color-destructive: var(--error);
   --color-border: var(--line);
-  --color-input: var(--line);
-  --color-ring: var(--foreground);
 }
 
 :root {
@@ -633,6 +618,15 @@ main {
   }
 }
 
+@keyframes theme-icon-in {
+  from {
+    transform: rotate(-24deg) scale(0.85);
+  }
+  to {
+    transform: rotate(0) scale(1);
+  }
+}
+
 @keyframes depart {
   to {
     opacity: 0;
@@ -717,6 +711,24 @@ main {
     scale: 0.98;
   }
 
+  .controls > button svg {
+    transition:
+      rotate 180ms var(--ease-out),
+      scale 150ms var(--ease-out);
+  }
+
+  :root:not([data-keyboard]) .reset:enabled:is(:active, :has(+ dialog[open])) svg {
+    rotate: -45deg;
+  }
+
+  :root:not([data-keyboard]) .theme-toggle:active svg {
+    scale: 0.9;
+  }
+
+  :root:not([data-keyboard]):active-view-transition-type(theme) .theme-toggle svg {
+    animation: theme-icon-in 250ms var(--ease-out);
+  }
+
   .arrow {
     --shift: 2px;
   }
@@ -730,6 +742,14 @@ main {
   }
 
   @media (hover: hover) and (pointer: fine) {
+    .reset:enabled:hover svg {
+      rotate: -20deg;
+    }
+
+    .theme-toggle:hover svg {
+      rotate: 15deg;
+    }
+
     :is(.action, .choice:enabled):hover .arrow {
       translate: var(--shift);
     }
