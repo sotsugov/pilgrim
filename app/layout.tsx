@@ -1,5 +1,7 @@
 import { ThemeProvider } from '@/components/theme-provider';
 import { ConvexClientProvider } from '@/components/convex-client-provider';
+import { Header } from '@/components/header';
+import { KeyboardMotion } from '@/components/keyboard-motion';
 import type { Metadata } from 'next';
 import './globals.css';
 import localFont from 'next/font/local';
@@ -7,12 +9,14 @@ import localFont from 'next/font/local';
 const sans = localFont({
   src: '../public/fonts/InterVariable.ttf',
   display: 'swap',
-  variable: '--font-sans',
+  variable: '--font-inter',
 });
 
 export const metadata: Metadata = {
   title: 'Pilgrim',
-  description: 'You wake in a cell with the water rising. Somebody is watching.',
+  icons: { icon: '/favicon.ico' },
+  description:
+    'You wake in a cell with the water rising. Somebody is watching.',
   creator: 'Igor Sotsugov',
 };
 
@@ -22,8 +26,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-GB" className={`${sans.variable}`} suppressHydrationWarning>
-      <body className="font-sans antialiased bg-background text-foreground">
+    <html lang="en-GB" className={sans.variable} suppressHydrationWarning>
+      <body className="font-sans antialiased">
         <ConvexClientProvider>
           <ThemeProvider
             attribute="class"
@@ -31,30 +35,22 @@ export default function RootLayout({
             enableSystem
             disableTransitionOnChange
           >
-            <div className="min-h-screen flex flex-col justify-between pt-0 md:pt-8 p-6">
-              <main className="max-w-2xl mx-auto grow flex">{children}</main>
-              <Footer />
-            </div>
+            <KeyboardMotion />
+            <div className="room" aria-hidden="true" />
+            <Header />
+            <main>{children}</main>
+            <footer>
+              <a
+                href="https://isv.ee"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                A project by ISV
+              </a>
+            </footer>
           </ThemeProvider>
         </ConvexClientProvider>
       </body>
     </html>
-  );
-}
-
-function Footer() {
-  return (
-    <footer className="mt-12 text-center p-6">
-      <div className="flex justify-center space-x-4 tracking-tight">
-        <a
-          className="no-underline text-muted-foreground text-xs hover:text-foreground transition-colors"
-          href="https://isv.ee"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          By ISV
-        </a>
-      </div>
-    </footer>
   );
 }
