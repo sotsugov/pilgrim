@@ -51,6 +51,7 @@ export default defineSchema({
     effects: v.array(v.string()),
     steps: v.number(),
     status: v.union(v.literal("active"), v.literal("terminal")),
+    act2Paused: v.optional(v.boolean()),
     startedAt: v.number(),
     updatedAt: v.number(),
   })

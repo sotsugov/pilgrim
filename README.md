@@ -8,9 +8,15 @@ Pilgrim is a choose-your-own-adventure psychological thriller. Act I follows the
 
 1. Run `bun install` to install the dependencies.
 2. Run `bun run convex:dev` to set up the development deployment and generate the Convex client code. Keep the process running.
-3. Check that `.env.local` contains `CONVEX_DEPLOYMENT` and `NEXT_PUBLIC_CONVEX_URL` for that deployment. Set `OPENAI_API_KEY` in the Convex deployment environment for Act II. Keep the key out of the browser.
+3. Check that `.env.local` contains `CONVEX_DEPLOYMENT` and `NEXT_PUBLIC_CONVEX_URL` for that deployment. Keep the OpenAI key out of the browser.
 4. In a second terminal, run `bun run seed:act1` to import the scenes and write the story settings. The script reads `STORY_SLUG` and `OPENAI_MODEL` from the local environment. Their defaults are `pilgrim` and `gpt-4.1-mini`.
 5. Run `bun dev` and open [the game](http://localhost:3000).
+
+## Act II
+
+Act II is disabled by default. Set `ACT_2_DISABLED=true` in the Convex deployment environment to keep it closed. Players see a notice at the end of Act I. The game saves their place and makes no generation requests.
+
+To enable Act II, set `OPENAI_API_KEY` in Convex and set `ACT_2_DISABLED=false`. Players can then resume from their last scene and choose again.
 
 ## Sessions
 

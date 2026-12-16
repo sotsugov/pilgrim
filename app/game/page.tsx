@@ -132,6 +132,7 @@ export default function GamePage() {
     if (
       !sessionId ||
       !sceneState ||
+      sceneState.act2Disabled ||
       !sceneWarmKey ||
       sceneWarmKey === lastWarmKey
     ) {
@@ -164,6 +165,22 @@ export default function GamePage() {
 
   if (!sessionId || isBootstrapping || !sceneState) {
     return <div role="status">Loading session</div>;
+  }
+
+  if (sceneState.act2Paused) {
+    return (
+      <Card role="status">
+        <CardHeader>
+          <CardTitle className="text-xl">Act II</CardTitle>
+          <p>Act II is currently disabled. Your place is saved.</p>
+        </CardHeader>
+        <CardFooter>
+          <Button variant="outline" onClick={clearSession}>
+            New session
+          </Button>
+        </CardFooter>
+      </Card>
+    );
   }
 
   return (
