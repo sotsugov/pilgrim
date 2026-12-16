@@ -6,7 +6,6 @@ import { useTheme } from 'next-themes';
 import { flushSync } from 'react-dom';
 import { Moon, PilgrimIcon, ResetIcon, Sun } from './icons';
 import { ResetButton } from './reset-button';
-import { Separator } from './ui/separator';
 
 export function Header() {
   const playing = usePathname() === '/game';
@@ -50,7 +49,7 @@ export function Header() {
               <ResetIcon />
               Reset
             </ResetButton>
-            <Separator orientation="vertical" className="h-5" />
+            <span aria-hidden="true" className="h-5 w-px shrink-0 bg-border" />
           </>
         )}
         <button className="theme-toggle w-[44px]" onClick={toggleTheme}>
