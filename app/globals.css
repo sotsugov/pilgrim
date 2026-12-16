@@ -33,6 +33,8 @@
   --edge: min(6vw, clamp(1.25rem, 3.6vw, 4.5rem));
   --inset: clamp(var(--edge), 11vw, 23rem);
   --bar-height: clamp(5.5rem, 13svh, 8rem);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --press: scale 120ms var(--ease-out);
 }
 
 .dark {
@@ -58,7 +60,7 @@ body {
   inset: 0;
   z-index: -1;
   background: url('/cell.webp') 75% 14% / cover no-repeat;
-  transition: opacity 280ms ease-out;
+  transition: opacity 260ms var(--ease-out);
 }
 
 .room::after {
@@ -71,7 +73,7 @@ body {
     transparent
   );
   opacity: 0;
-  transition: opacity 250ms ease-out;
+  transition: opacity 220ms ease;
 }
 
 [dir='rtl'] :is(.room, .arrow) {
@@ -131,8 +133,8 @@ footer {
   justify-content: center;
   min-height: 44px;
   transition:
-    opacity 150ms ease-out,
-    scale 150ms ease-out;
+    opacity 150ms ease,
+    var(--press);
 }
 
 .controls > button:disabled {
@@ -148,10 +150,41 @@ footer {
   color: var(--foreground);
   border: 1px solid var(--line);
   overscroll-behavior: contain;
+  opacity: 0;
+  scale: var(--dialog-scale, 1);
+  transition:
+    opacity 140ms ease,
+    scale 140ms var(--ease-out),
+    display 140ms allow-discrete,
+    overlay 140ms allow-discrete;
 }
 
 .reset-dialog::backdrop {
   background: #030709a6;
+  opacity: 0;
+  transition:
+    opacity 140ms ease,
+    display 140ms allow-discrete,
+    overlay 140ms allow-discrete;
+}
+
+.reset-dialog[open],
+.reset-dialog[open]::backdrop {
+  opacity: 1;
+  scale: 1;
+  transition-duration: 210ms;
+  transition-timing-function: var(--ease-out);
+}
+
+@starting-style {
+  .reset-dialog[open] {
+    opacity: 0;
+    scale: var(--dialog-scale, 1);
+  }
+
+  .reset-dialog[open]::backdrop {
+    opacity: 0;
+  }
 }
 
 .reset-dialog h2 {
@@ -178,7 +211,7 @@ footer {
 .reset-dialog button {
   min-height: 44px;
   padding: 0.625rem 0.875rem;
-  transition: scale 150ms ease-out;
+  transition: var(--press);
 }
 
 .reset-dialog button:last-child {
@@ -201,7 +234,7 @@ footer a {
   font-size: 0.75rem;
   font-weight: 550;
   color: var(--muted);
-  transition: color 150ms ease-out;
+  transition: color 150ms ease;
 }
 
 main {
@@ -249,7 +282,7 @@ main {
   font-weight: 550;
   color: var(--background);
   background: var(--foreground);
-  transition: scale 150ms ease-out;
+  transition: var(--press);
 }
 
 .action:focus-visible {
@@ -258,7 +291,7 @@ main {
 
 .arrow {
   flex-shrink: 0;
-  transition: translate 200ms cubic-bezier(0.2, 0, 0, 1);
+  transition: translate 160ms var(--ease-out);
 }
 
 .scene {
@@ -338,8 +371,8 @@ main {
   font-size: 1.125rem;
   line-height: 1.5;
   transition:
-    border-color 150ms ease-out,
-    opacity 150ms ease-out;
+    border-color 140ms ease,
+    opacity 140ms ease;
 }
 
 .choice kbd {
@@ -354,7 +387,7 @@ main {
   font-size: 0.9375rem;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
-  transition: scale 120ms ease-out;
+  transition: var(--press);
 }
 
 .choice .arrow {
@@ -570,79 +603,150 @@ main {
   }
 }
 
-@keyframes reveal {
-  from {
-    opacity: 0;
-    translate: 0 var(--travel, 0);
-    filter: blur(var(--blur, 0));
-  }
-}
-
 ::view-transition {
   pointer-events: none;
 }
 
-::view-transition-old(root),
+/* Keep the room live while only the outgoing text fades. */
+::view-transition-old(root) {
+  display: none;
+}
+
+::view-transition-group(root),
 ::view-transition-new(root) {
-  animation-duration: 150ms;
+  animation: none;
+}
+
+:root:active-view-transition-type(theme) {
+  view-transition-name: none;
+}
+
+:root:active-view-transition-type(theme)::view-transition-old(root) {
+  display: block;
+  animation: fade-out 180ms cubic-bezier(0.77, 0, 0.175, 1) both;
+  z-index: 1;
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes depart {
+  to {
+    opacity: 0;
+    filter: blur(var(--soften, 0px));
+  }
 }
 
 ::view-transition-old(.depart) {
-  animation: reveal 120ms linear reverse both;
+  animation: depart 95ms cubic-bezier(0.2, 0, 0, 1) both;
 }
 
-.intro > *,
-.scene,
-.loading {
-  animation: reveal 230ms cubic-bezier(0.23, 1, 0.32, 1) 90ms backwards;
+.intro h1 {
+  --duration: 260ms;
+  --delay: 0ms;
+  --rise: 8px;
 }
 
 .intro p {
-  animation-delay: 155ms;
-}
-
-.loading {
-  animation-delay: 200ms;
+  --duration: 220ms;
+  --delay: 50ms;
+  --rise: 5px;
 }
 
 .intro .action {
-  animation-delay: 205ms;
+  --duration: 190ms;
+  --delay: 85ms;
+  --rise: 3px;
+}
+
+.scene {
+  --duration: 180ms;
+  --delay: 38ms;
+  --rise: 4px;
+}
+
+.intro > *,
+.scene {
+  transition:
+    opacity var(--duration) var(--ease-out) var(--delay),
+    translate var(--duration) var(--ease-out) var(--delay),
+    filter var(--duration) var(--ease-out) var(--delay),
+    var(--press);
+}
+
+.loading {
+  transition: opacity 120ms ease 200ms;
+}
+
+@starting-style {
+  .intro > *,
+  .scene,
+  .loading {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .intro > *,
+    .scene {
+      translate: 0 var(--rise);
+      filter: blur(var(--soften));
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .intro > *,
   .scene {
-    animation-duration: 150ms;
-    animation-delay: 0ms;
+    transition: opacity 120ms ease;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .intro,
-  .scene {
-    --travel: 8px;
-    --blur: 4px;
-  }
-
-  ::view-transition-old(.depart) {
-    --travel: -8px;
-    --blur: 4px;
+  :root {
+    --soften: 2px;
+    --dialog-scale: 0.97;
   }
 
   .action:active:not(:focus-visible),
   .reset-dialog button:active:not(:focus-visible),
   .controls > button:enabled:active:not(:focus-visible),
   .choice:enabled:active:not(:focus-visible) kbd {
-    scale: 0.96;
+    scale: 0.97;
+  }
+
+  .arrow {
+    --shift: 4px;
+  }
+
+  [dir='rtl'] .arrow {
+    --shift: -4px;
+  }
+
+  :root:not([data-keyboard]) .choice[data-selected='true'] .arrow {
+    translate: var(--shift);
   }
 
   @media (hover: hover) and (pointer: fine) {
     :is(.action, .choice:enabled):hover .arrow {
-      translate: 4px;
-    }
-
-    [dir='rtl'] :is(.action, .choice:enabled):hover .arrow {
-      translate: -4px;
+      translate: var(--shift);
     }
   }
+}
+
+:root[data-keyboard] :is(header, main, footer) *,
+:root[data-keyboard] .room,
+:root[data-keyboard] .room::after,
+:root[data-keyboard] .reset-dialog::backdrop {
+  transition: none;
+}
+
+:root[data-keyboard] main .loading {
+  transition: opacity 0s 200ms;
+}
+
+:root[data-keyboard]::view-transition-old(.depart) {
+  display: none;
 }

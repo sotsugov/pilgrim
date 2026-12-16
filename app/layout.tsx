@@ -1,6 +1,7 @@
 import { ThemeProvider } from '@/components/theme-provider';
 import { ConvexClientProvider } from '@/components/convex-client-provider';
 import { Header } from '@/components/header';
+import { KeyboardMotion } from '@/components/keyboard-motion';
 import type { Metadata } from 'next';
 import './globals.css';
 import localFont from 'next/font/local';
@@ -34,6 +35,7 @@ export default function RootLayout({
             enableSystem
             disableTransitionOnChange
           >
+            <KeyboardMotion />
             <div className="room" aria-hidden="true" />
             <Header />
             <main>{children}</main>
