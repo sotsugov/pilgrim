@@ -44,3 +44,11 @@ Open [http://localhost:3000](http://localhost:3000).
 - Convex is the source of truth for sessions, choices, memory, and scene progression.
 - API keys stay in env vars only; provider/model live in Convex `storyConfigs`.
 - Generated scenes are persisted per-session and remain stable when revisited.
+
+## Writing
+
+All copy follows "Writing prose in Pilgrim" in `AGENTS.md`. Check new copy before committing:
+
+```bash
+bun run check:prose
+```
