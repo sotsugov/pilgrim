@@ -25,7 +25,7 @@ export default function GameLayout({
           <Link href="/" className="flex items-center">
             <div className="font-semibold tracking-wide">Pilgrim</div>
           </Link>
-          <Button variant={'outline'} onClick={handleReset}>
+          <Button onClick={handleReset}>
             Reset
           </Button>
         </div>

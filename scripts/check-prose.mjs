@@ -92,7 +92,15 @@ function kindOf(file) {
 
 // Blanks out fenced blocks, inline code and link targets, which hold
 // identifiers and quoted counter-examples.
-function markdownProse(fileLines) {
+function markdownProse(fileLines, file) {
+  // Next.js rewrites these blocks when the development server starts.
+  if (file === "AGENTS.md") {
+    for (const name of ["rules", "upgrade"]) {
+      const start = fileLines.indexOf(`<!-- BEGIN:nextjs-agent-${name} -->`);
+      const end = fileLines.indexOf(`<!-- END:nextjs-agent-${name} -->`, start + 1);
+      if (start >= 0 && end > start) fileLines.fill("", start, end + 1);
+    }
+  }
   let inFence = false;
   return fileLines.map((line) => {
     if (/^\s*(```|~~~)/.test(line)) {
@@ -141,7 +149,7 @@ for (const file of files) {
   const kind = kindOf(file);
   const rawLines = readFileSync(file, "utf8").split("\n");
   const proseLines =
-    kind === "markdown" ? markdownProse(rawLines) : kind === "story" ? rawLines : null;
+    kind === "markdown" ? markdownProse(rawLines, file) : kind === "story" ? rawLines : null;
   const added = options.all ? null : addedLineNumbers(base, file, untracked);
 
   rawLines.forEach((rawLine, index) => {
