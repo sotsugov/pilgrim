@@ -2,7 +2,9 @@
 alwaysApply: true
 ---
 
-Always respond in British English, with minimal emoji usage.
+Always respond in British English. No emoji.
+
+For any copy in this repository, "Writing prose in Pilgrim" in `AGENTS.md` takes precedence over this file.
 
 ## Sentence structure
 - Write short, declarative sentences most of the time.

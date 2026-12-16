@@ -8,6 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "tsc --noEmit",
+    "check:prose": "bun run ./scripts/check-prose.mjs",
     "convex:dev": "convex dev",
     "convex:codegen": "convex dev --once",
     "seed:act1": "bun run ./scripts/migrate-destinations.mjs"
