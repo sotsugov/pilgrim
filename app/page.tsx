@@ -21,7 +21,7 @@ export default function Home() {
       <div className="text-xl text-muted-foreground">
         You wake in a cell with the water rising. Somebody is watching.
       </div>
-      <Button size="lg" variant={'outline'} onClick={handleNewGame}>
+      <Button size="lg" onClick={handleNewGame}>
         Begin
       </Button>
     </div>

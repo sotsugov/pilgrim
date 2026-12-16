@@ -3,7 +3,6 @@ import { Doc } from "./_generated/dataModel";
 import {
   GAME_OVER_EFFECT,
   RESET_EFFECT,
-  START_LEGACY_NODE_ID,
 } from "./engineConstants";
 import { GeneratedScenePayload } from "./providers/types";
 
@@ -200,8 +199,4 @@ export function terminalScene(code: string): TerminalScene {
       },
     ],
   };
-}
-
-export function isStartNode(ref: { kind: string; legacyId?: number }) {
-  return ref.kind === "act1" && ref.legacyId === START_LEGACY_NODE_ID;
 }

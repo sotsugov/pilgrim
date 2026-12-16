@@ -153,7 +153,7 @@ export default function GamePage() {
           </div>
         </CardHeader>
         <CardFooter>
-          <Button variant="outline" onClick={() => setError(null)}>
+          <Button onClick={() => setError(null)}>
             Try again
           </Button>
         </CardFooter>
@@ -173,7 +173,7 @@ export default function GamePage() {
           <p>Act II is currently disabled. Your place is saved.</p>
         </CardHeader>
         <CardFooter>
-          <Button variant="outline" onClick={clearSession}>
+          <Button onClick={clearSession}>
             New session
           </Button>
         </CardFooter>
