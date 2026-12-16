@@ -13,7 +13,6 @@ export function AudioPlayerButton({ destinationId }: AudioPlayerButtonProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
-    // Stop playing when destination changes
     setIsPlaying(false);
     if (audioRef.current) {
       audioRef.current.pause();

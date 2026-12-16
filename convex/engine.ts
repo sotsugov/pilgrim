@@ -65,13 +65,13 @@ export const startSession = mutation({
     }
 
     if (!storyConfig) {
-      throw new Error("Unable to initialize story configuration");
+      throw new Error("Could not initialise the story configuration");
     }
 
     const startNode = await getAct1Node(ctx, storySlug, START_LEGACY_NODE_ID);
     if (!startNode) {
       throw new Error(
-        "Act I data is missing. Run the destinations migration script first.",
+        "Act I data is missing. Import it with bun run seed:act1.",
       );
     }
 
@@ -281,8 +281,6 @@ export const chooseOption = action({
           };
         } catch (error) {
           generatedScene = buildFallbackScene({
-            hookKey,
-            selectedOptionText: selectedOption.text,
             step: turnState.session.steps + 1,
           });
 
@@ -307,7 +305,7 @@ export const chooseOption = action({
       generationMeta,
     });
 
-    // Warm a small number of next branches asynchronously to reduce the next turn latency.
+    // Prepare the next scenes while the player reads.
     await ctx.scheduler.runAfter(0, internal.engine.warmCurrentSceneInternal, {
       sessionId: args.sessionId,
       maxOptions: DEFAULT_PREFETCH_OPTIONS,
@@ -491,7 +489,7 @@ export const commitTurnInternal = internalMutation({
     }
 
     if (session.steps !== args.expectedStep) {
-      throw new Error("Session has changed. Please retry the action.");
+      throw new Error("The session has changed. Try again.");
     }
 
     const storyConfig = await getStoryConfigBySlug(ctx, session.storySlug);
@@ -585,7 +583,7 @@ export const commitTurnInternal = internalMutation({
         optionCount > storyConfig.choiceCountMax
       ) {
         throw new Error(
-          `Generated scene has ${optionCount} options, expected ${storyConfig.choiceCountMin}-${storyConfig.choiceCountMax}`,
+          `Generated scene has ${optionCount} options, expected ${storyConfig.choiceCountMin} to ${storyConfig.choiceCountMax}`,
         );
       }
 
@@ -886,7 +884,7 @@ async function resolveSceneAndOptions(ctx: any, session: any) {
       allOptions,
       session.effects,
       {
-        text: "Push forward despite missing context",
+        text: "Close your eyes",
         requirements: [],
         effects: [],
         transition: allOptions[0]?.transition ?? {
@@ -933,7 +931,7 @@ async function resolveSceneAndOptions(ctx: any, session: any) {
       allOptions,
       session.effects,
       {
-        text: "Advance through the noise and improvise",
+        text: "Wait for a sound",
         requirements: [],
         effects: [],
         transition: {
@@ -1045,8 +1043,7 @@ function ensureAtLeastOneAvailableOption(
   }
 
   if (options.length > 0) {
-    // Force-unlock the least-restricted generated/authored option so the
-    // player can always proceed.
+    // Open the choice with the fewest requirements.
     let bestIndex = 0;
     for (let index = 1; index < options.length; index += 1) {
       if (options[index].requirements.length < options[bestIndex].requirements.length) {

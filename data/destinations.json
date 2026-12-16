@@ -1,11 +1,11 @@
 [
   {
     "id": 0,
-    "title": "Chapter 1: The Dream",
-    "description": "Confucius and you are both dreams, and I who say you are dreams am a dream myself. This is a paradox. Tomorrow a wise man may explain it; that tomorrow will not be for ten thousand generations.—CHUANG TSE: II",
+    "title": "The dream",
+    "description": "You lie on your back. A voice close to your ear says, 'Close your eyes.' You can feel the small holes in the earpiece against your skin. A strip of tape holds it in place. You hear yourself draw breath on the other end of the line.",
     "options": [
       {
-        "text": "Descend into the labyrinth of consciousness",
+        "text": "Close your eyes",
         "destination": 1,
         "requirements": [],
         "effects": []
@@ -16,10 +16,10 @@
   },
   {
     "id": 1,
-    "description": "Your eyes are closed, yet visions penetrate the thin membrane of consciousness like needles through silk. They dance at the edges of comprehension—fragments of a life blurred and elusive, memories fractured and fleeting as if scattered by an indifferent hand. As you attempt to piece together these shards of identity, they twist into patterns that dissolve the solidity of self, leaving only the echo of something once whole, now irretrievably fractured.",
+    "description": "Your eyes are closed. The pictures come anyway. There are four, each as sharp as a photograph. You know what comes next in each of them. A hand lays them out on a sheet of green felt. The little finger has the same crooked nail as yours.",
     "options": [
       {
-        "text": "A city square unfolds like a malevolent flower. The bodies are arranged in patterns that suggest meaning while denying it. The person kneeling before you is both stranger and someone familiar, their tears marking the coordinates of your shared delusion. The gun is merely a prop in this theatre of cruelty.",
+        "text": "Rain falls on a city square. A man kneels on the cobbles in front of you and says your name. You can see both exits from where you stand.",
         "destination": 3,
         "requirements": [],
         "effects": [
@@ -27,7 +27,7 @@
         ]
       },
       {
-        "text": "Warmth envelops you like a womb of false comfort. The birds sing their meaningless songs, their voices carrying the weight of all nature's indifference. A familiar voice speaks your name—but what is familiarity except another fold in the fabric of deception?",
+        "text": "A thrush beats its wings against the kitchen window. You cup it in your hands and carry it out. Someone calls your name from the kitchen.",
         "destination": 3,
         "requirements": [],
         "effects": [
@@ -35,7 +35,7 @@
         ]
       },
       {
-        "text": "The laboratory stretches before you, its surfaces reflecting the futile pursuit of knowledge. Numbers scroll endlessly on screens, each digit a reminder of the universe's cold arithmetic. In the silence, you hear the whisper of ultimate truth—that all understanding is but an illusion.",
+        "text": "A drop falls from a glass tube into a dish. You put a mark on the chart. The paper moves under your pen. There is a mark there already.",
         "destination": 3,
         "requirements": [],
         "effects": [
@@ -43,7 +43,7 @@
         ]
       },
       {
-        "text": "The meaninglessness reveals itself like a lover's cruel joke. These may be your memories, or perhaps you are merely a memory yourself—a thought dreamed by something vast and indifferent. The distinction matters as little as any other truth in this mirror of non-existence.",
+        "text": "You stand at the edge of a pit with a box of name badges. You tip them in. One catches on your cuff. You drop it in without turning it over.",
         "destination": 3,
         "requirements": [],
         "effects": [
@@ -54,10 +54,10 @@
   },
   {
     "id": 3,
-    "description": "As the dreamscape settles like sediment in a murky pool, patterns emerge from the chaos of your consciousness. Each fragment reflects a different facet of potential selfhood, while somewhere beneath these shifting mirrors lies what might be called truth—or at least, the closest approximation your mind will allow.",
+    "description": "You put your finger on one of the pictures. The hand turns it over. There are four boxes on the back, each with a tick in it. A pencil rolls down the slope of the table and comes to rest against your wrist.",
     "options": [
       {
-        "text": "Embrace the steel core of your being. In this parade of uncertainty, your will remains the only constant—an anchor in the storm of existence. Let determination be your north star.",
+        "text": "Bear down on the pencil until it breaks",
         "destination": 4,
         "requirements": [],
         "effects": [
@@ -65,7 +65,7 @@
         ]
       },
       {
-        "text": "Reality arranges itself in patterns of pristine reasoning. Each thought connects to another in a web of pure logic, offering clarity through intellectual precision. The universe is a equation waiting to be solved.",
+        "text": "Leave one tick and cross out the rest",
         "destination": 4,
         "requirements": [],
         "effects": [
@@ -73,7 +73,7 @@
         ]
       },
       {
-        "text": "Every phenomenon, no matter how mysterious, yields to methodical investigation. The mind is but a machine of extraordinary complexity—its outputs predictable, its processes measurable. Even these visions must follow natural law.",
+        "text": "Rub one tick with a wet finger",
         "destination": 4,
         "requirements": [],
         "effects": [
@@ -81,7 +81,7 @@
         ]
       },
       {
-        "text": "Contemplate the futility of meaning-making. Whether these are memories or delusions matters little—both are equally void of inherent significance. The search for truth is merely another illusion to pass the time.",
+        "text": "Sign your name under all four ticks",
         "destination": 4,
         "requirements": [],
         "effects": [
@@ -92,22 +92,22 @@
   },
   {
     "id": 4,
-    "description": "You open your eyes with great difficulty to a dimly lit space. Your body is shivering, and your head is wracked with pain. As you get your bearings and look around, the room slowly comes into focus. Nothing seems out of the ordinary at first: there's a small metal sink, a bed with worn sheets, and a flickering fluorescent light casting uncertain shadows. The room has no windows—a detail that grows more unsettling as the seconds pass. It takes you a good few minutes to realise that the room you're in is, in fact, a cell. By that time, the sound of rushing water catches your attention, and you notice your feet are ankle-deep in steadily rising water.",
+    "description": "You open your eyes. The light above the bed goes out and comes back on. Your head hurts where the tape pulls at the hair behind your ear. The earpiece is gone. You sit up and put your feet in cold water. It covers your ankles. The cell has a steel door. A sink hangs high on the opposite wall. You try to say your name. Your teeth knock together.",
     "options": [
       {
-        "text": "Head for the door with measured urgency",
+        "text": "Try the door with both hands",
         "destination": 5,
         "requirements": [],
         "effects": []
       },
       {
-        "text": "Scream for attention—someone must be monitoring this place",
+        "text": "Call for help at the door",
         "destination": 6,
         "requirements": [],
         "effects": []
       },
       {
-        "text": "Assess the tactical situation—look for weaknesses in the cell's construction",
+        "text": "Check the hinges for tool marks",
         "destination": 5,
         "requirements": [
           "VETERAN"
@@ -115,7 +115,7 @@
         "effects": []
       },
       {
-        "text": "Analyse the water's source and flow pattern",
+        "text": "Time the rise against the tile joints",
         "destination": 7,
         "requirements": [
           "SCHOLAR"
@@ -126,10 +126,10 @@
   },
   {
     "id": 5,
-    "description": "You make your way to the door, your movements causing ripples in the rising water. It's a solid metal structure with no visible hinges or handles on the inside—clearly designed to be opened only from the exterior. A small camera with a blinking red LED watches silently from above. The water has already reached your mid-calf, and a faint mechanical hum resonates through the walls.",
+    "description": "The hinges are on the far side. A steel plate covers the hole for the handle. You press your thumb to the plate. A red light blinks on the camera above you. The housing is short of one screw. Water climbs your shins. You can hear a low hum through the door.",
     "options": [
       {
-        "text": "Examine the door frame meticulously—every lock has a weakness",
+        "text": "Feel along the frame for a gap",
         "destination": 6,
         "requirements": [],
         "effects": [
@@ -137,13 +137,13 @@
         ]
       },
       {
-        "text": "Try to communicate with whoever's watching through the camera",
+        "text": "Speak into the camera",
         "destination": 7,
         "requirements": [],
         "effects": []
       },
       {
-        "text": "Use the rising water to test the room's seals and potential weak points",
+        "text": "Check which joints let water through",
         "destination": 8,
         "requirements": [
           "LOGIC"
@@ -154,16 +154,16 @@
   },
   {
     "id": 6,
-    "description": "Your fingers trace the door's edges, finding only seamless construction. The frame is flush against the wall, no exposed screws or hinges. But wait—there's something different about the lower right corner. The metal feels slightly warmer there, and the humming is more pronounced. The water continues to rise, now reaching just below your knees.",
+    "description": "You put both hands to the door. The frame sits flush with the tiles. You follow it down to the water, then below. The bottom corner on the right is warm. A strip of black rubber stands proud of the steel there. The water laps at your knees.",
     "options": [
       {
-        "text": "Focus on that corner—the temperature difference might indicate something behind it",
+        "text": "Pull the rubber back from the corner",
         "destination": 8,
         "requirements": [],
         "effects": []
       },
       {
-        "text": "Use the water pressure to test the door's seal at that corner",
+        "text": "Hold the seal shut and watch the water level",
         "destination": 9,
         "requirements": [
           "LOGIC"
@@ -171,7 +171,7 @@
         "effects": []
       },
       {
-        "text": "The corner's warmth suggests active machinery—perhaps there's a pattern to the humming",
+        "text": "Count the beats in the hum behind the seal",
         "destination": 7,
         "requirements": [
           "SCHOLAR"
@@ -182,16 +182,16 @@
   },
   {
     "id": 7,
-    "description": "You shout towards the camera, your voice echoing off the metal walls. 'Is anyone there? I need help!' But there's no response. The mechanical hum suddenly changes pitch, and you feel a vibration through the floor. The water's rise accelerates noticeably, accompanied by a gurgling sound from somewhere beneath. The light flickers more intensely now, casting chaotic shadows across the churning surface.",
+    "description": "The hum rises in pitch. The water wells up through the joints in the floor. Each time the light goes out you feel a push against the soles of your feet. A bubble as big as your fist breaks at the surface. The water is halfway up your thighs.",
     "options": [
       {
-        "text": "Brace yourself against the walls and try to locate the water's entry point",
+        "text": "Feel for the strongest current along the wall",
         "destination": 8,
         "requirements": [],
         "effects": []
       },
       {
-        "text": "Notice the timing between the light flickers and water surges; perhaps it's significant",
+        "text": "Count the surges between each pair of flashes",
         "destination": 9,
         "requirements": [
           "RATIONALIST"
@@ -199,7 +199,7 @@
         "effects": []
       },
       {
-        "text": "Conclude that your captors are testing you; remain calm and observe their next move",
+        "text": "Stand still through the next surge",
         "destination": 9,
         "requirements": [
           "VOLITION"
@@ -210,16 +210,16 @@
   },
   {
     "id": 8,
-    "description": "As you press your hands against the walls, you feel the vibrations intensify in certain spots. Looking down through the now waist-high water, you notice that some floor tiles are darker than others, forming an intentional pattern. The chill of the water seeps into your bones, but you push past the discomfort. This pattern might be significant.",
+    "description": "The water reaches your waist. You brace a hand against the wall. A row of dark tiles runs along the floor from the door to the sink. The third tile lifts at one end. Water spills out from under it. The next tile lifts.",
     "options": [
       {
-        "text": "Press the darker tiles in sequence, hoping to trigger a mechanism",
+        "text": "Stamp on the raised tiles in turn",
         "destination": 9,
         "requirements": [],
         "effects": []
       },
       {
-        "text": "Mentally map the pattern; perhaps it represents a code or blueprint you can use",
+        "text": "Mark the order on the wall with your nail",
         "destination": 9,
         "requirements": [
           "LOGIC"
@@ -227,7 +227,7 @@
         "effects": []
       },
       {
-        "text": "Realise that the pattern aligns with the source of the humming; they must be connected",
+        "text": "Duck under and lift the third tile",
         "destination": 9,
         "requirements": [],
         "effects": []
@@ -236,16 +236,16 @@
   },
   {
     "id": 9,
-    "description": "The water now reaches your chest, making movement arduous. The mechanical whirring grows louder, and you begin to hear another sound—a faint clicking, like gears turning. The flickering light adds to the surreal atmosphere. Every second counts, and you must decide your next move carefully.",
+    "description": "The water is at your chest. You spread your arms to keep your feet on the floor. A click comes through the low hum in the wall. There is a pause, then a second click. The enamel cup on the sink moves a finger's width towards the edge.",
     "options": [
       {
-        "text": "Focus intently on the source of the mechanical sounds",
+        "text": "Put your ear to the wall",
         "destination": 10,
         "requirements": [],
         "effects": []
       },
       {
-        "text": "The sound pattern suggests a periodic mechanism—perhaps tied to the water system",
+        "text": "Count the seconds between clicks",
         "destination": 11,
         "requirements": [
           "SCHOLAR",
@@ -254,7 +254,7 @@
         "effects": []
       },
       {
-        "text": "Remain calm and conserve energy—panic will only make things worse",
+        "text": "Lie back and let the water take your weight",
         "destination": 12,
         "requirements": [
           "PACIFIST"
@@ -265,10 +265,10 @@
   },
   {
     "id": 10,
-    "description": "You take a deep breath, the cold air filling your lungs. Closing your eyes, you hone in on the mechanical whirring. It's rhythmic, almost like a heartbeat, and seems to emanate from the wall opposite the door. Wading through the water, you press your ear against the cold, damp surface. A faint vibration confirms your suspicion—there's something behind this wall.",
+    "description": "You get a hand on the sink and pull yourself up against it. The sound is loudest where the basin meets the wall. You put your ear to the tile. Something on the far side knocks twice. A flake of white glaze sticks to your cheek.",
     "options": [
       {
-        "text": "Search meticulously for any hidden seams or panels that could grant access",
+        "text": "Run your fingers along the wall for a seam",
         "destination": 13,
         "requirements": [],
         "effects": [
@@ -276,7 +276,7 @@
         ]
       },
       {
-        "text": "Gather your strength to forcefully disrupt the wall",
+        "text": "Drive your shoulder into the wall beside the sink",
         "destination": 14,
         "requirements": [
           "VETERAN"
@@ -287,16 +287,16 @@
   },
   {
     "id": 11,
-    "description": "Your mind races as you dissect the sounds. The mechanical whirring occurs at precise intervals—every 30 seconds. You recall your knowledge of machinery and deduce that it's likely a pump system regulating the water flow. If you can interfere with this mechanism, you might slow down or stop the flooding. The challenge is figuring out how to access it with limited resources.",
+    "description": "Thirty seconds pass between clicks. The pipe under the sink jerks in its clips each time. You reach under the basin. A pump belt runs through a slot in the wall. The cup falls off the rim and floats against your arm.",
     "options": [
       {
-        "text": "Search for a control panel or access point within the cell that operates the pump",
+        "text": "Feel behind the sink for a catch",
         "destination": 13,
         "requirements": [],
         "effects": []
       },
       {
-        "text": "Use an object to jam the pump mechanism",
+        "text": "Push the cup into the slot on the next click",
         "destination": 15,
         "requirements": [
           "RATIONALIST"
@@ -307,16 +307,16 @@
   },
   {
     "id": 12,
-    "description": "You close your eyes, steadying your breathing despite the icy water now reaching your shoulders. Panic will only hasten your demise. Focusing inward, you center yourself, allowing clarity to pierce through the haze of fear. In this calm state, subtle details emerge—air currents, temperature variations, the faint scent of rust.",
+    "description": "You float on your back. The water closes over your ears. You let out a little air at a time. The ceiling light goes out. A draught crosses your wet forehead each time you drift past the sink. You smell cut grass.",
     "options": [
       {
-        "text": "Carefully search the cell for any tools or anomalies that might aid your escape",
+        "text": "Catch the rim of the sink",
         "destination": 13,
         "requirements": [],
         "effects": []
       },
       {
-        "text": "Begin meditative breathing to preserve warmth and oxygen",
+        "text": "Breathe in time with the draught",
         "destination": 16,
         "requirements": [
           "PACIFIST"
@@ -327,16 +327,16 @@
   },
   {
     "id": 13,
-    "description": "You feel along the wall where the vibration is strongest. Your fingers discover a hairline crack forming a rectangular outline—a hidden panel! With effort, you pry it open, revealing a narrow tunnel descending into darkness. The mechanical sound is louder here, echoing up from the depths.",
+    "description": "You feel a seam in the tiles above the sink. Your nail catches in it. You pull and a square of wall tips out over your head. A passage runs back from the opening. The floor of it slopes away from you. There is a wet handprint on the lip, fingers pointing into the cell.",
     "options": [
       {
-        "text": "Enter the tunnel cautiously",
+        "text": "Pull yourself into the passage",
         "destination": 17,
         "requirements": [],
         "effects": []
       },
       {
-        "text": "Shout into the tunnel to gauge its depth",
+        "text": "Call down the passage",
         "destination": 18,
         "requirements": [],
         "effects": []
@@ -345,10 +345,10 @@
   },
   {
     "id": 14,
-    "description": "Summoning every ounce of strength, you strike the wall where the vibration is strongest. The impact reverberates through your bones, but the wall holds firm. However, you notice a small pipe near the floor, partially concealed. Perhaps you can use it to your advantage. The water is now at your neck, and time is critical.",
+    "description": "Your shoulder hits the wall. The tile cracks across the middle. A length of pipe springs out of its top clip under the sink. You catch it. The other end runs into a slot beside a moving belt. The water is up to your neck.",
     "options": [
       {
-        "text": "Attempt to rip out the pipe to use as a tool or weapon",
+        "text": "Wrench the pipe across the belt",
         "destination": 15,
         "requirements": [
           "VOLITION",
@@ -359,7 +359,7 @@
         ]
       },
       {
-        "text": "Listen through the pipe for sounds from the other side",
+        "text": "Put your ear to the open end",
         "destination": 18,
         "requirements": [],
         "effects": []
@@ -368,16 +368,16 @@
   },
   {
     "id": 15,
-    "description": "You manage to pry the pipe loose, causing a gush of water to spray out. Thinking quickly, you use the pipe to jam the mechanism you believe controls the water flow. The mechanical whirring stutters, and the water's rise slows. Relief washes over you, but it's short-lived as an ear-splitting alarm blares. Red lights flash, and the situation escalates.",
+    "description": "The belt slips. The pump stutters and the water stops just below your chin. A siren starts above the ceiling. The lamp over the door turns red. Grit falls from a joint in the tiles behind the sink. It lies in a line on the water.",
     "options": [
       {
-        "text": "Brace yourself for whatever comes next",
+        "text": "Keep your head above water by the door",
         "destination": 19,
         "requirements": [],
         "effects": []
       },
       {
-        "text": "Use the chaos to find another escape route",
+        "text": "Trace the line where the grit fell",
         "destination": 13,
         "requirements": [
           "RATIONALIST"
@@ -388,16 +388,16 @@
   },
   {
     "id": 16,
-    "description": "You sink into a meditative state, though perhaps it's merely your consciousness folding in upon itself like origami made of half-remembered dreams. Images float through your mind: sunlit fields that seem too perfect in their geometric precision, breezes that carry the scent of flowers whose names feel planted rather than recalled. The warmth these visions provide feels artificial, as if they were carefully crafted and inserted into your mind by some vast, unseen apparatus of memory manipulation. In this state of heightened awareness—or is it merely another layer of delusion?—you detect a draft behind the sink, its whisper carrying promises of escape. Yet something deeper nags at your thoughts: if these memories aren't truly yours, what exactly would you be escaping to? Perhaps the cold cell is more honest than the sunlit lies that masquerade as your past.",
+    "description": "You breathe in. A man in shirtsleeves pushes a mower up a strip of grass. He turns at a white post. You breathe out. The back of your head bumps the sink. A blade of grass lies across the white enamel. The draught lifts one end of it.",
     "options": [
       {
-        "text": "Investigate behind the sink",
+        "text": "Reach into the draught behind the sink",
         "destination": 13,
         "requirements": [],
         "effects": []
       },
       {
-        "text": "Ignore it and continue meditating",
+        "text": "Close your eyes for another breath",
         "destination": 20,
         "requirements": [
           "PACIFIST",
@@ -413,16 +413,16 @@
   },
   {
     "id": 17,
-    "description": "You squeeze into the narrow tunnel, the walls pressing close. The sound of the mechanical hum grows louder, vibrating through the metal. After several meters, the tunnel opens into a larger chamber bathed in an eerie neon light. Dominating the center is a massive machine, its gears and pistons moving in a mesmerizing rhythm. The air is thick with the scent of oil and ozone.",
+    "description": "You haul yourself over the lip and crawl down the slope. Your knees leave two wet tracks in the dust. The passage ends on a steel platform. Green lamps hang over a pair of iron flywheels below you. A ladder goes down to the gap between the machine and a row of lockers.",
     "options": [
       {
-        "text": "Approach the machine cautiously to examine it more closely.",
+        "text": "Climb down to the machine",
         "destination": 21,
         "requirements": [],
         "effects": []
       },
       {
-        "text": "Look for an exit from the chamber",
+        "text": "Drop behind the lockers",
         "destination": 22,
         "requirements": [],
         "effects": []
@@ -431,16 +431,16 @@
   },
   {
     "id": 18,
-    "description": "You call out into the darkness, your voice echoing strangely. The distortion suggests irregular spaces ahead—perhaps multiple passages or obstacles. No response comes back, but the act of shouting makes you feel less alone. The water in the cell continues to rise, and you know you must make a decision quickly.",
+    "description": "You hear a cough behind the sink. The panel above the basin swings on its top hinge. You get an arm under it. A passage slopes down into the dark. You hear the cough again, further off. The water touches your lower lip.",
     "options": [
       {
-        "text": "Enter the tunnel, staying alert for traps",
+        "text": "Climb into the passage",
         "destination": 17,
         "requirements": [],
         "effects": []
       },
       {
-        "text": "Decide against venturing into the unknown and seek other options",
+        "text": "Kick back towards the door",
         "destination": 19,
         "requirements": [],
         "effects": []
@@ -449,10 +449,10 @@
   },
   {
     "id": 19,
-    "description": "The siren's wail is overwhelming, and the water surges upward rapidly. Red emergency lights cast everything in a sinister glow. A voice crackles over a hidden intercom: 'Containment breach in cell block B. All units respond.' You realise your actions have escalated the situation, and you brace yourself for what's to come.",
+    "description": "A siren sounds above the cell door. Red light falls across the water. 'Containment breach in cell block B. All units respond.' The door lifts. Water pours across a steel floor towards a row of lockers. You catch the edge of the door as it starts down. A cable runs from the siren to a machine under green lamps.",
     "options": [
       {
-        "text": "Prepare to confront whoever comes",
+        "text": "Wait against the wall beside the opening",
         "destination": 23,
         "requirements": [
           "VETERAN",
@@ -461,13 +461,13 @@
         "effects": []
       },
       {
-        "text": "Hide and observe, hoping to find an opportunity amidst the chaos",
+        "text": "Slip through and hide behind the lockers",
         "destination": 22,
         "requirements": [],
         "effects": []
       },
       {
-        "text": "Attempt to disable the alarm system",
+        "text": "Follow the cable from the siren to the machine",
         "destination": 21,
         "requirements": [
           "LOGIC"
@@ -478,10 +478,10 @@
   },
   {
     "id": 20,
-    "description": "The meditation deepens like a spiral staircase descending into the basement of consciousness. Each step down reveals new chambers of memory that feel simultaneously foreign and intimate—architectural blueprints of mind that shouldn't exist, faces of researchers wearing expressions of clinical satisfaction, the sensation of cables threading through your cerebral cortex like hungry worms. The sunlit memories begin to crack, revealing darker truths beneath their porcelain surface. You sense you're approaching some vast and terrible understanding, a revelation that pulses behind the veil of amnesia like a malignant star. Too late, you realise why these memories were locked away—some truths are fatal to the mind that contains them. As your consciousness unravels thread by thread, you understand that forgetting was not a flaw in the system, but its primary feature.",
+    "description": "The mower stops at the white post. A woman in a lab coat crouches there. She tapes a black earpiece to the wood and bites through the tape. You feel the tape pull tight behind your ear. Water runs into your open mouth.",
     "options": [
       {
-        "text": "The darkness welcomes you home",
+        "text": "Draw in a breath",
         "destination": 0,
         "requirements": [],
         "effects": [
@@ -489,7 +489,7 @@
         ]
       },
       {
-        "text": "Snap back to reality",
+        "text": "Spit out the water and reach for the door",
         "destination": 19,
         "requirements": [
           "VOLITION"
@@ -504,16 +504,16 @@
   },
   {
     "id": 21,
-    "description": "You approach the machine, its size dwarfing you. The gears turn with a precision that is almost hypnotic. Symbols etched into the metal catch your eye—they match the fragmented images from your dreams. Equations, diagrams, and strange symbols intertwine in a language that feels both alien and familiar. As you reach out to touch the surface, a jolt of energy pulses through you, filling your mind with a torrent of various sensations.",
+    "description": "Two wheels start to turn on a shaft at chest height. A brake lever rises between them. Four pictures lie under glass on the front of the machine. You know the one you picked. The corner you touched is worn white. A brass stud sits below each picture. You brush one with your knuckle. Your hand closes and stays shut.",
     "options": [
       {
-        "text": "You can't make sense of it; look for another way",
+        "text": "Step back behind the lockers",
         "destination": 22,
         "requirements": [],
         "effects": []
       },
       {
-        "text": "Attempt to interface with the machine, seeking answers",
+        "text": "Press the studs in the order the pictures came",
         "destination": 24,
         "requirements": [
           "LOGIC",
@@ -522,7 +522,7 @@
         "effects": []
       },
       {
-        "text": "Destroy the machine to stop whatever process it's part of",
+        "text": "Throw your weight on the brake lever",
         "destination": 25,
         "requirements": [
           "VETERAN",
@@ -534,22 +534,22 @@
   },
   {
     "id": 22,
-    "description": "You circle the chamber, keeping a wary eye on the machine. An exit reveals itself—a corridor leading away from the noise and unsettling green light. The passage is narrow, with pipes and cables lining the walls. The air grows colder as you proceed, but the prospect of escape propels you ahead.",
+    "description": "You stand behind the lockers. The last one has no back. Through it you see water seeping under the cell door. A ladder leads up to the passage above the sink. A narrow corridor runs off to your left. A row of pipes runs along it at shoulder height. Drops fall from a brass tap at the corner.",
     "options": [
       {
-        "text": "Follow the corridor cautiously",
+        "text": "Follow the corridor under the pipes",
         "destination": 26,
         "requirements": [],
         "effects": []
       },
       {
-        "text": "Return to the cell and try another approach",
+        "text": "Climb the ladder back to the cell",
         "destination": 19,
         "requirements": [],
         "effects": []
       },
       {
-        "text": "Sabotage the piping system to slow down pursuers",
+        "text": "Open the tap a quarter turn and follow the pipe",
         "destination": 26,
         "requirements": [
           "SCHOLAR"
@@ -560,10 +560,10 @@
   },
   {
     "id": 23,
-    "description": "Positioning yourself beside the door, you ready yourself for confrontation. The water sloshes around you as footsteps approach. The door slides open, revealing figures in hazmat suits, their faces obscured behind tinted visors. They pause, momentarily stunned to see you standing defiantly.",
+    "description": "You put your back to the wall beside the cell door. Boots strike the steel floor in pairs. Two people in grey suits stop in front of you. Their visors are dark. The shorter one holds out a bare hand. There are four wet crescents in the palm.",
     "options": [
       {
-        "text": "Attack before they can react, using the element of surprise",
+        "text": "Seize the bare hand and pull",
         "destination": 27,
         "requirements": [
           "VETERAN",
@@ -572,13 +572,13 @@
         "effects": []
       },
       {
-        "text": "Demand answers",
+        "text": "Ask why they put you in the cell",
         "destination": 28,
         "requirements": [],
         "effects": []
       },
       {
-        "text": "Attempt to slip past them",
+        "text": "Slip between them into the corridor",
         "destination": 26,
         "requirements": [],
         "effects": []
@@ -587,10 +587,10 @@
   },
   {
     "id": 24,
-    "description": "Your hands meet the machine's surface with the intimacy of long-separated lovers. The connection floods your synapses with information that feels less like intrusion and more like remembrance: differential equations describing consciousness itself, schematics for devices that translate memory into manipulable data streams, protocols for the systematic erasure and reconstruction of human identity. Through the cascade of returning knowledge, you glimpse yourself moving through sterile corridors, your lab coat a pristine white against the institutional grey. Your hands—these same hands—adjusting dials, calibrating equipment, while silent figures in cells dream their prescribed dreams. The machine's resonance matches your heartbeat with cruel precision, each pulse drawing you deeper into recognition. You begin to understand that perhaps you are not the subject of this experiment, but rather... But the thought fragments as the machine's hunger grows. After all, even the architects of nightmares must eventually dream themselves.",
+    "description": "The last stud sinks into the plate. You stand in a white coat with the cuffs turned up. Your hand rests on a dial. Through a pane of thick glass you see a bed in a cell. You turn the dial one mark. The person on the bed turns it back. The brass is hot under your fingers.",
     "options": [
       {
-        "text": "Feed the hunger. Let the machine absorb you completely",
+        "text": "Keep your hand on the dial",
         "destination": 0,
         "requirements": [],
         "effects": [
@@ -598,7 +598,7 @@
         ]
       },
       {
-        "text": "Pull away before it's too late",
+        "text": "Pull your hand off the studs",
         "destination": 22,
         "requirements": [
           "VOLITION"
@@ -613,16 +613,16 @@
   },
   {
     "id": 25,
-    "description": "Determination fuels your actions as you begin dismantling the machine. You rip out wires and smash components with any tool at hand. Sparks fly, and the gears grind to a halt. The water flow slows, then stops entirely. Relief is short-lived as red emergency lights flood the chamber, and alarms blare. Footsteps and urgent voices echo from the corridors—you've attracted attention.",
+    "description": "The lever hits the floor. You taste burnt rubber at the back of your throat. The wheels grind to a stop and the pipes overhead fall still. Red lamps come on along the platform. A siren sounds. You hear boots on steel beyond the lockers. Someone says, 'Cell door.'",
     "options": [
       {
-        "text": "Hide and wait for an opportunity to slip away unnoticed",
+        "text": "Duck behind the lockers",
         "destination": 22,
         "requirements": [],
         "effects": []
       },
       {
-        "text": "Prepare to confront whoever is coming",
+        "text": "Meet them at the cell door",
         "destination": 23,
         "requirements": [],
         "effects": []
@@ -631,16 +631,16 @@
   },
   {
     "id": 26,
-    "description": "You advance down the corridor, the metallic clang of your footsteps echoing softly. The path splits ahead. To the left, a tunnel slopes upward, and a faint breeze carries the scent of fresh air—possibly an exit. To the right, the path descends into darkness, but you hear distant voices and the hum of machinery.",
+    "description": "You reach a fork in the corridor. The left branch runs uphill. You smell rain on stone and feel a draught on your wet clothes. Stairs go down on the right. A voice below you reads out surnames at a steady pace. You hear one of them twice.",
     "options": [
       {
-        "text": "Head towards the upward-sloping tunnel, seeking escape",
+        "text": "Go up towards the rain",
         "destination": 29,
         "requirements": [],
         "effects": []
       },
       {
-        "text": "Take the downward path; perhaps answers lie that way",
+        "text": "Follow the voice downstairs",
         "destination": 30,
         "requirements": [],
         "effects": []
@@ -649,16 +649,16 @@
   },
   {
     "id": 27,
-    "description": "With swift precision, you lunge at the nearest figure. Your training takes over as you deliver a disabling strike. The others react, but the confined space and rising water hinder them. You grapple with another, managing to knock them off balance. Amidst the struggle, an alarm on one of their devices starts flashing—a distress signal.",
+    "description": "You pull the shorter one against you. The other falls over a bucket and stays down. A box on the grey sleeve starts to chirp. A red bulb on the lid lights up with each note. The bare hand opens against your chest.",
     "options": [
       {
-        "text": "Redirect your attention and disable the alarm device before reinforcements arrive",
+        "text": "Pull the box off the sleeve",
         "destination": 31,
         "requirements": [],
         "effects": []
       },
       {
-        "text": "Use one of the figures as a hostage to negotiate your escape",
+        "text": "Hold the one in grey between you and the corridor",
         "destination": 32,
         "requirements": [
           "VETERAN"
@@ -669,10 +669,10 @@
   },
   {
     "id": 28,
-    "description": "You shout over the noise, demanding to know what's happening. The figures exchange glances. One steps forward and says, 'You're not supposed to be awake. This complicates things.' Before you can respond, you feel a pinch as a needle enters your vein, and everything goes black.",
+    "description": "The hand comes to rest on your arm. 'You're due to wake at six.' A needle goes in just below your elbow. You try to pull away. Your knees hit the floor first. The two visors come down level with you. One of them clears from the inside.",
     "options": [
       {
-        "text": "Embrace the darkness",
+        "text": "Look through the clear visor",
         "destination": 0,
         "requirements": [],
         "effects": [
@@ -685,10 +685,10 @@
   },
   {
     "id": 29,
-    "description": "You choose the upward-sloping tunnel, each step bringing you closer to the faint scent of fresh air. The walls here are damp, and small roots protrude from cracks in the stone, suggesting you're nearing the surface. After several minutes, you arrive at a heavy metal grate blocking your path. Light filters through from the other side, casting a hopeful glow.",
+    "description": "Roots hang through cracks in the roof. The last few metres of the tunnel are steep enough to climb on your hands. A steel grate bars the way. A rod runs from the latch into the stone. Through the bars you see a strip of road and the lit window of a hut. A woman sits at the window.",
     "options": [
       {
-        "text": "Attempt to force the grate open using your strength",
+        "text": "Put your back to the grate and push",
         "destination": 33,
         "requirements": [
           "VETERAN",
@@ -697,13 +697,13 @@
         "effects": []
       },
       {
-        "text": "Signal for help through the window",
+        "text": "Wave to the woman through the bars",
         "destination": 35,
         "requirements": [],
         "effects": []
       },
       {
-        "text": "Search for a mechanism or latch that might open the grate",
+        "text": "Trace the latch rod into the stonework",
         "destination": 34,
         "requirements": [
           "RATIONALIST",
@@ -715,10 +715,10 @@
   },
   {
     "id": 30,
-    "description": "You descend into the depths, the air growing colder and the darkness more profound. The hum of machinery intensifies, and faint voices echo through the tunnels. Eventually, you enter a vast underground chamber filled with rows of pods emitting a soft, eerie glow. Peering into one, you see a person suspended in a viscous liquid, eyes closed as if in deep sleep.",
+    "description": "The stairs end at a ward cut out of the rock. A loudspeaker reads the names. Rows of glass tanks stand under green lamps. You wipe the nearest one with your sleeve. A man floats upright in cloudy water. A strip of paper round his wrist floats up against the glass.",
     "options": [
       {
-        "text": "Investigate the pods further, searching for clues about your situation",
+        "text": "Compare the wristbands along the row",
         "destination": 36,
         "requirements": [
           "SCHOLAR"
@@ -726,7 +726,7 @@
         "effects": []
       },
       {
-        "text": "Look for a control panel or terminal to access information",
+        "text": "Find the desk that feeds the loudspeaker",
         "destination": 37,
         "requirements": [
           "RATIONALIST",
@@ -735,7 +735,7 @@
         "effects": []
       },
       {
-        "text": "Decide this is too dangerous and attempt to leave the chamber quietly",
+        "text": "Back away towards the stairs",
         "destination": 38,
         "requirements": [],
         "effects": []
@@ -744,10 +744,10 @@
   },
   {
     "id": 31,
-    "description": "Descending further, the air grows colder. The passage opens into a vast underground cavern filled with strange machinery, numerous cell doors similar to what you've seen, terminals, wires, and lab equipment.",
+    "description": "The chirp stops. The box comes away in your hand, trailing a wire. The person in grey pulls free and runs. You follow the wire down a flight of steps into a vault lined with cell doors. The wire ends in a black earpiece on a narrow bed. The sheet is wet in the middle.",
     "options": [
       {
-        "text": "Explore the cavern to uncover more about the facility",
+        "text": "Lie down and fit the earpiece",
         "destination": 0,
         "requirements": [],
         "effects": []
@@ -758,10 +758,10 @@
   },
   {
     "id": 32,
-    "description": "You hold the figure at gunpoint, demanding answers. They tremble but comply, revealing that the facility conducts experiments on consciousness manipulation. Your role as a captor was part of a larger scheme to control and erase identities.",
+    "description": "You keep hold of the grey suit. The visor turns towards a fork in the corridor. 'I'll take you up.' A bare finger points up the slope to a grate, then down the steps on the right. 'The rest of your shift are still in the tanks.'",
     "options": [
       {
-        "text": "Use the hostage to negotiate your freedom",
+        "text": "Keep them below while they release the latch",
         "destination": 34,
         "requirements": [
           "VETERAN"
@@ -769,7 +769,7 @@
         "effects": []
       },
       {
-        "text": "Release the hostage and confront the captors together",
+        "text": "Let go and follow them down to the tanks",
         "destination": 36,
         "requirements": [],
         "effects": []
@@ -780,16 +780,16 @@
   },
   {
     "id": 33,
-    "description": "You summon all your strength and push against the grate. It groans under the pressure, inching open. Just as you think you might succeed, the structure gives way, and a loud crash echoes through the tunnel. The path ahead is now open, but the noise has likely alerted others.",
+    "description": "You get both hands round a bar and straighten your legs. Mortar crumbles out of the joint. The grate swings up on one hinge and hits the road with a crack. A bolt rolls down the slope past your foot. A chair scrapes across the floor of the hut.",
     "options": [
       {
-        "text": "Run through the open grate towards the light",
+        "text": "Climb out and run along the road",
         "destination": 39,
         "requirements": [],
         "effects": []
       },
       {
-        "text": "Reinforce the grate to prevent others from following",
+        "text": "Haul the grate shut and wedge it from below",
         "destination": 40,
         "requirements": [
           "VOLITION"
@@ -800,16 +800,16 @@
   },
   {
     "id": 34,
-    "description": "You search for a mechanism or latch near the grate. After a few moments, you find a hidden switch concealed beneath a loose stone. Flipping it, the grate slides open silently, allowing you to climb out into the fresh air. Freedom is within reach, but you can't shake the feeling that you're still being watched.",
+    "description": "The latch slides back into a socket in the stone. You lift the grate and climb out. Rain blows across the road. The hut window stands open. The blind hangs crooked above an empty chair. A drawer full of brown folders stands open within reach of the sill. A bus pulls in at the kerb.",
     "options": [
       {
-        "text": "Exit the facility quickly before anyone notices",
+        "text": "Cross the road behind the bus",
         "destination": 41,
         "requirements": [],
         "effects": []
       },
       {
-        "text": "Investigate further despite the risk",
+        "text": "Reach through the window for a folder",
         "destination": 42,
         "requirements": [],
         "effects": []
@@ -818,16 +818,16 @@
   },
   {
     "id": 35,
-    "description": "You try to signal for help through the window, but the metal grate is too thick and unyielding. Frustration mounts as you realise that external assistance is unlikely to arrive in time.",
+    "description": "The woman looks up from her desk. You wave again. She pulls the blind down. It sticks halfway. She taps the sill with one finger. The latch on the grate clicks with each tap. She takes her hand away. The tapping goes on.",
     "options": [
       {
-        "text": "Attempt to remove the grate piece by piece",
+        "text": "Heave the grate out of its frame",
         "destination": 33,
         "requirements": [],
         "effects": []
       },
       {
-        "text": "Focus on finding another way out",
+        "text": "Feel under the latch for a release",
         "destination": 34,
         "requirements": [],
         "effects": []
@@ -836,16 +836,16 @@
   },
   {
     "id": 36,
-    "description": "As you explore the pods or confront the captors, you uncover deeper layers of the facility's operations. The realization that your identity has been manipulated drives you to seek the truth behind the disappearances.",
+    "description": "You walk between the tanks. Each wristband carries a surname and a date in blue ink. Halfway down the row you find a tank with two bands in it. One is round a wrist. The other circles the drain. A red cord runs the length of the ward to a desk.",
     "options": [
       {
-        "text": "Continue delving into the facility's secrets",
+        "text": "Read the register on the desk",
         "destination": 37,
         "requirements": [],
         "effects": []
       },
       {
-        "text": "Attempt to shut down the entire operation",
+        "text": "Pull the red cord with both hands",
         "destination": 43,
         "requirements": [
           "VOLITION",
@@ -857,10 +857,10 @@
   },
   {
     "id": 37,
-    "description": "You locate a control panel filled with data streams and security feeds. Accessing it requires both logical reasoning and scholarly knowledge to interpret the complex systems at play.",
+    "description": "A register lies open beside a microphone marked 'Outside'. A bank of lights on the desk is marked 'Drains'. A green line runs down a screen, one surname ahead of the voice on the loudspeaker. There is a column for the time of discharge. You watch a time appear beside the next name. A man in the nearest tank opens his eyes.",
     "options": [
       {
-        "text": "Analyze the data to find a way to disable the facility's operations",
+        "text": "Match the discharge times to the drain lights",
         "destination": 44,
         "requirements": [
           "RATIONALIST",
@@ -869,7 +869,7 @@
         "effects": []
       },
       {
-        "text": "Use the terminal to communicate with external contacts for help",
+        "text": "Read the names into the outside line",
         "destination": 45,
         "requirements": [
           "SCHOLAR"
@@ -880,16 +880,16 @@
   },
   {
     "id": 38,
-    "description": "Deciding that staying poses too great a risk, you quietly back away from the chamber. The sound of approaching footsteps forces you to move swiftly, but the exit remains elusive.",
+    "description": "You back away from the tanks. A pair of white clogs comes down the stairs. You can see them between the treads. A linen trolley stands in the gap under the stairs. The top sheet hangs to the floor on one side.",
     "options": [
       {
-        "text": "Return to the corridor and choose a different path",
+        "text": "Pass the clogs on the stairs",
         "destination": 26,
         "requirements": [],
         "effects": []
       },
       {
-        "text": "Attempt to hide in the shadows until the danger passes",
+        "text": "Slip behind the hanging sheet",
         "destination": 46,
         "requirements": [
           "PACIFIST"
@@ -900,16 +900,16 @@
   },
   {
     "id": 39,
-    "description": "You sprint through the open grate, the fresh air filling your lungs. Behind you, the facility's noises fade, but a lingering sense of unease remains. Freedom is yours—for now.",
+    "description": "You run until the hut is out of sight. The road ends at a bus shelter. Rain has soaked through the notices pasted on the glass. You can make out a child's school photograph and the words 'Last seen'. A light comes on in a phone box across the road.",
     "options": [
       {
-        "text": "Explore the outside world to uncover the mystery of the disappearances",
+        "text": "Read the notices under the shelter",
         "destination": 47,
         "requirements": [],
         "effects": []
       },
       {
-        "text": "Seek immediate safety and plan your next move",
+        "text": "Get out of the rain in the phone box",
         "destination": 48,
         "requirements": [],
         "effects": []
@@ -918,16 +918,16 @@
   },
   {
     "id": 40,
-    "description": "You reinforce the grate using nearby materials, ensuring that no one can follow you easily. This defensive action buys you time, but the urgency to escape remains.",
+    "description": "You drag the grate down and drive the loose bolt into the hinge with a stone. The bars hold when you put your weight on them. A bell rings inside the hut. A length of grey flex hangs from a split in the frame. One end bears a paper tag.",
     "options": [
       {
-        "text": "Use the reinforced grate to block pursuers and seek another exit",
+        "text": "Leave the bell ringing and go back down",
         "destination": 49,
         "requirements": [],
         "effects": []
       },
       {
-        "text": "Focus on repairing any damage to prevent the alarm from escalating",
+        "text": "Read the tag and trace the break",
         "destination": 50,
         "requirements": [
           "ANALYTICAL"
@@ -938,16 +938,16 @@
   },
   {
     "id": 41,
-    "description": "You make a swift exit from the facility, the weight of your experiences pressing down on you. The truth behind the disappearances is still out there, waiting to be uncovered.",
+    "description": "You cross behind the bus. A line of people waits on the pavement with their backs to the open doors. Each holds a photograph at chest height, facing the hut. A woman in a blue coat pins a list to the bus stop. The driver turns off the engine.",
     "options": [
       {
-        "text": "Begin your investigation into the disappearances",
+        "text": "Read the list on the post",
         "destination": 51,
         "requirements": [],
         "effects": []
       },
       {
-        "text": "Seek allies who can help you unravel the mystery",
+        "text": "Take a place in the line",
         "destination": 52,
         "requirements": [],
         "effects": []
@@ -956,10 +956,10 @@
   },
   {
     "id": 42,
-    "description": "Choosing to delve deeper despite the risks, you uncover a hidden agenda within the facility—an experiment to control and manipulate memories on a mass scale. The implications are staggering.",
+    "description": "You take the top folder out of the drawer. It holds a consent form and a photograph of someone asleep. You know the signature on the line for the witness. You sign your name that way. A key sits in a switch marked 'Ward control'. A microphone beside it bears the word 'Public'.",
     "options": [
       {
-        "text": "Expose the facility's secrets to the world",
+        "text": "Read the consent form into the microphone",
         "destination": 53,
         "requirements": [
           "VOLITION"
@@ -967,7 +967,7 @@
         "effects": []
       },
       {
-        "text": "Take control of the facility to end the experiments",
+        "text": "Turn the key and watch the ward",
         "destination": 54,
         "requirements": [
           "VETERAN",
@@ -979,16 +979,16 @@
   },
   {
     "id": 43,
-    "description": "With determination, you initiate a shutdown sequence for the facility. Systems begin to power down, and the machinery grinds to a halt. However, the process triggers a security lockdown, trapping you inside unless you can find an alternative escape route.",
+    "description": "You pull until the cord parts. The loudspeaker cuts out in the middle of a name. Water drains from the tanks. A steel shutter drops across the foot of the stairs. Two guards duck under it as it comes down. You see a green exit sign above a stack of pipes.",
     "options": [
       {
-        "text": "Search for an emergency exit now that systems are down",
+        "text": "Run for the exit sign",
         "destination": 55,
         "requirements": [],
         "effects": []
       },
       {
-        "text": "Use the shutdown to overpower any remaining guards",
+        "text": "Rush the guards while they are bent double",
         "destination": 56,
         "requirements": [
           "VETERAN"
@@ -999,10 +999,10 @@
   },
   {
     "id": 44,
-    "description": "Analyzing the data reveals a central control system that manages all experimental operations. Disabling it could stop the disappearances, but it requires precise execution.",
+    "description": "A numbered light on the desk goes out with each new entry in the discharge column. The water in the matching tank drops a centimetre and rises again. You find a switch marked 'Drain all' under a hinged cover. The screws that hold the panel down are loose.",
     "options": [
       {
-        "text": "Attempt to hack the control system remotely",
+        "text": "Hold the drain switch through a full cycle",
         "destination": 57,
         "requirements": [
           "SCHOLAR",
@@ -1011,7 +1011,7 @@
         "effects": []
       },
       {
-        "text": "Physically dismantle the control panel to ensure it's disabled",
+        "text": "Tear the panel out of the desk",
         "destination": 58,
         "requirements": [
           "VOLITION"
@@ -1022,16 +1022,16 @@
   },
   {
     "id": 45,
-    "description": "Using the terminal, you attempt to contact external parties. Your messages are cryptic but convey the urgency of the situation. Whether they reach anyone remains to be seen.",
+    "description": "You set the microphone to 'Outside' and read down the register. The line is quiet enough to hear your tongue come off the roof of your mouth. A printer below the desk feeds out a strip of names. Each has a street address beside it. The last line reads 'Delivery by hand'.",
     "options": [
       {
-        "text": "Wait for a response while exploring further",
+        "text": "Keep the line open and listen",
         "destination": 59,
         "requirements": [],
         "effects": []
       },
       {
-        "text": "Attempt to manually deliver the information to ensure it's received",
+        "text": "Tear off the strip and take it upstairs",
         "destination": 60,
         "requirements": [
           "RATIONALIST"
@@ -1042,16 +1042,16 @@
   },
   {
     "id": 46,
-    "description": "You hide in the shadows, your breath steady as you wait for the danger to pass. Moments stretch into eternity, but eventually, the footsteps fade. You breathe a sigh of relief, knowing you've survived this encounter.",
+    "description": "You crouch behind the sheet. The clogs pass the trolley and stop. A hand lifts the sheet above your head and takes a folded towel. The wheels turn under your fingers. The clogs move off. Across the passage a cell door stands beside a window full of glass jars.",
     "options": [
       {
-        "text": "Continue exploring the facility in the now quiet environment",
+        "text": "Climb through the window beside the jars",
         "destination": 61,
         "requirements": [],
         "effects": []
       },
       {
-        "text": "Attempt to unlock the cell door silently",
+        "text": "Lift the door until the latch clears its slot",
         "destination": 62,
         "requirements": [
           "ANALYTICAL"
@@ -1062,16 +1062,16 @@
   },
   {
     "id": 47,
-    "description": "Outside the facility, the world feels both familiar and alien. The mystery of the disappearances looms large as you begin your quest to uncover the truth.",
+    "description": "You lift a corner of the child's photograph. There are notices six deep on the glass. Each gives the same address for the last sighting. You can see the house number across the road above a red door. Three people in wet ward gowns sit on the bench behind you.",
     "options": [
       {
-        "text": "Start investigating the locations where people have disappeared",
+        "text": "Cross the road to the red door",
         "destination": 63,
         "requirements": [],
         "effects": []
       },
       {
-        "text": "Seek out others who have survived similar experiences",
+        "text": "Sit down with the people in gowns",
         "destination": 64,
         "requirements": [],
         "effects": []
@@ -1080,10 +1080,10 @@
   },
   {
     "id": 48,
-    "description": "Prioritizing your safety, you find a secluded spot to rest and gather your thoughts. Planning your next move is crucial for survival.",
+    "description": "The door of the phone box sticks. You squeeze inside. A man in a council van slows down beside the box. He winds down his window and points back towards the hut. A card above the dial gives a number for the missing persons bureau. Someone has underlined the last digit in red.",
     "options": [
       {
-        "text": "Develop a plan to return to the facility with reinforcements",
+        "text": "Flag down the van and point back at the hut",
         "destination": 65,
         "requirements": [
           "VOLITION"
@@ -1091,7 +1091,7 @@
         "effects": []
       },
       {
-        "text": "Reach out to external contacts for assistance",
+        "text": "Dial the number on the card",
         "destination": 66,
         "requirements": [
           "SCHOLAR"
@@ -1102,16 +1102,16 @@
   },
   {
     "id": 49,
-    "description": "Blocking the grate prevents immediate pursuit, but the urgency to escape intensifies. The corridor behind you is still accessible, offering new paths to explore.",
+    "description": "You go down the slope. The bell gets fainter with each step. A draught lifts a flap of paint on the wall to your right. You peel it back. A green arrow points along a low cross passage towards a stack of pipes. The main slope goes on down to the fork.",
     "options": [
       {
-        "text": "Return to the corridor and choose a different path",
+        "text": "Go back to the fork",
         "destination": 26,
         "requirements": [],
         "effects": []
       },
       {
-        "text": "Use the blocked grate as a defensive barrier while you search for another exit",
+        "text": "Follow the arrow to the pipes",
         "destination": 55,
         "requirements": [],
         "effects": []
@@ -1120,10 +1120,10 @@
   },
   {
     "id": 50,
-    "description": "Focusing on the damage, you work meticulously to repair any disruptions caused by your actions. Stabilizing the facility's systems reduces the immediate threat but leaves underlying issues unresolved.",
+    "description": "The tag reads 'Gate bell'. You fit the two halves of the broken plug together. The bell stops. You hear a drawer slide open in the hut above. A second plug hangs loose inside the frame. The paper on it is dry and white. You turn it over. It reads 'Ward bell'.",
     "options": [
       {
-        "text": "Continue repairing the systems to fully restore order",
+        "text": "Fit the second plug and count the rings",
         "destination": 67,
         "requirements": [
           "ANALYTICAL"
@@ -1131,7 +1131,7 @@
         "effects": []
       },
       {
-        "text": "Cease repairs and seek an alternative solution",
+        "text": "Leave the plug loose and crawl down the slope",
         "destination": 68,
         "requirements": [],
         "effects": []
@@ -1140,16 +1140,16 @@
   },
   {
     "id": 51,
-    "description": "Your investigation leads you to uncover patterns and connections between the disappearances. Each clue brings you closer to understanding the sinister forces at play.",
+    "description": "The list gives a name and a bus ticket number for each of the missing. You touch the last ticket, pinned to the post. Its edge is still warm. You look through the rear window of the bus. A roll of tickets turns in the driver's machine. A constable steps off the kerb.",
     "options": [
       {
-        "text": "Follow the latest lead to its source",
+        "text": "Board the bus and take the next ticket",
         "destination": 69,
         "requirements": [],
         "effects": []
       },
       {
-        "text": "Collaborate with local authorities to pool resources",
+        "text": "Put the ticket in the constable's hand",
         "destination": 70,
         "requirements": [
           "PACIFIST"
@@ -1160,10 +1160,10 @@
   },
   {
     "id": 52,
-    "description": "Seeking allies, you find others who have experienced similar disappearances. Together, you form a pact to expose the truth and bring the culprits to justice.",
+    "description": "The woman in the blue coat makes room for you. She turns her photograph round. It shows the two of you in the queue. You can see the back of the hut in the picture. A man holds the door open. The woman puts a ring of keys in your hand.",
     "options": [
       {
-        "text": "Organise a covert operation to infiltrate the responsible organization",
+        "text": "Lead the line round to the back door",
         "destination": 71,
         "requirements": [
           "VOLITION",
@@ -1172,7 +1172,7 @@
         "effects": []
       },
       {
-        "text": "Gather evidence and present your case to the public",
+        "text": "Hold the photograph up against the hut window",
         "destination": 72,
         "requirements": [
           "SCHOLAR"
@@ -1183,16 +1183,16 @@
   },
   {
     "id": 53,
-    "description": "Exposing the facility's secrets sends shockwaves through society. Public outrage forces authorities to take action, but the true extent of the conspiracy remains hidden.",
+    "description": "You read the form aloud. Your voice comes back across the road from a horn on the bus stop. A passenger gets off in a wet gown. She grips the sill with both hands. The drawer slides further out. A second row of folders comes into view behind the first.",
     "options": [
       {
-        "text": "Continue your investigation to uncover deeper layers",
+        "text": "Pull out the back row of folders",
         "destination": 73,
         "requirements": [],
         "effects": []
       },
       {
-        "text": "Protect the survivors and ensure their safety",
+        "text": "Give the woman your place at the microphone",
         "destination": 74,
         "requirements": [
           "PACIFIST"
@@ -1203,16 +1203,16 @@
   },
   {
     "id": 54,
-    "description": "Taking control of the facility allows you to halt the experiments and free the captives. However, maintaining control requires constant vigilance against residual systems and potential threats.",
+    "description": "You turn the key. A row of small screens lights up on the desk. You see lids rise off glass tanks. People sit up and pull tape from behind their ears. On the last screen a person in a white coat sits at this desk. The key twists back against your fingers.",
     "options": [
       {
-        "text": "Secure the facility and monitor for any further threats",
+        "text": "Keep the key turned and watch the last screen",
         "destination": 75,
         "requirements": [],
         "effects": []
       },
       {
-        "text": "Shut down all operations permanently",
+        "text": "Turn the key past the stop marked 'Off'",
         "destination": 76,
         "requirements": [
           "VETERAN",
@@ -1224,16 +1224,16 @@
   },
   {
     "id": 55,
-    "description": "Searching for an emergency exit, you find a hidden door behind a stack of pipes. It leads to a maintenance tunnel that promises a route out of the facility.",
+    "description": "You squeeze past the stack of pipes. A narrow door opens under your weight. The smell of wet earth comes up a brick tunnel. A chain runs over the door to a cast-iron weight. A heavy bolt hangs from one screw. You have to hold the door open with your hip.",
     "options": [
       {
-        "text": "Proceed through the maintenance tunnel quickly",
+        "text": "Let the door swing shut and follow the tunnel",
         "destination": 77,
         "requirements": [],
         "effects": []
       },
       {
-        "text": "Secure the exit to prevent pursuers from following",
+        "text": "Lift the bolt into its socket behind you",
         "destination": 78,
         "requirements": [
           "VOLITION"
@@ -1244,10 +1244,10 @@
   },
   {
     "id": 56,
-    "description": "Overpowering the remaining guards, you take control of the security systems. The facility is now under your command, but the moral implications weigh heavily on you.",
+    "description": "You hit the guards at knee height. They go down in a tangle of grey cloth. You pull the key ring off a belt and step into the ward office. A board behind the door holds two rows of locks. The top row reads 'Cells'. The bottom row reads 'Outer doors'.",
     "options": [
       {
-        "text": "Use the security systems to free all captives",
+        "text": "Turn the keys in the cell locks",
         "destination": 79,
         "requirements": [
           "PACIFIST"
@@ -1255,7 +1255,7 @@
         "effects": []
       },
       {
-        "text": "Repurpose the security systems to protect against external threats",
+        "text": "Lock the outer doors in pairs",
         "destination": 80,
         "requirements": [
           "LOGIC"
@@ -1266,10 +1266,10 @@
   },
   {
     "id": 57,
-    "description": "Hacking into the control system proves challenging, but your scholarly knowledge and logical reasoning allow you to bypass security protocols. The system begins to shut down, stopping all experimental operations.",
+    "description": "You hold the switch down. The green line reaches the foot of the screen. Water leaves the tanks in a single rush. A man at the end of the row sets his bare feet on the glass bottom. The switch pushes back against your thumb. The word 'Refill' lights up.",
     "options": [
       {
-        "text": "Maintain control of the system to ensure shutdown",
+        "text": "Hold the switch until the last light goes out",
         "destination": 81,
         "requirements": [
           "SCHOLAR",
@@ -1278,7 +1278,7 @@
         "effects": []
       },
       {
-        "text": "Allow the system to continue functioning while you escape",
+        "text": "Let go and run for the stairs",
         "destination": 82,
         "requirements": [],
         "effects": []
@@ -1287,10 +1287,10 @@
   },
   {
     "id": 58,
-    "description": "Physically dismantling the control panel disrupts the facility's operations. The experiments come to an abrupt halt, but the act triggers a fail-safe mechanism that seals the chamber and initiates a lockdown.",
+    "description": "You pull the panel up by its edges. A plug comes out of the back. The voice stops and the lamps go dark. You hear a shutter strike the floor at the foot of the stairs. Green paint glows round a small hatch under the desk. The plug lies against your foot.",
     "options": [
       {
-        "text": "Find a way to deactivate the fail-safe",
+        "text": "Fit the plug back into its socket",
         "destination": 83,
         "requirements": [
           "LOGIC"
@@ -1298,7 +1298,7 @@
         "effects": []
       },
       {
-        "text": "Use the chaos to find another escape route",
+        "text": "Crawl through the hatch under the desk",
         "destination": 84,
         "requirements": [],
         "effects": []
@@ -1307,16 +1307,16 @@
   },
   {
     "id": 59,
-    "description": "Waiting for a response, you explore further but receive no reply. The lack of communication deepens the mystery, leaving you uncertain about the next steps.",
+    "description": "You wait with your mouth close to the microphone. Nobody speaks. A clock on the desk ticks once a second. You hear a watch ticking at the other end of the line. The ticks fall together, then draw apart. A metal clasp snaps shut against the mouthpiece.",
     "options": [
       {
-        "text": "Continue waiting and observe any changes",
+        "text": "Tap the microphone in time with the watch",
         "destination": 85,
         "requirements": [],
         "effects": []
       },
       {
-        "text": "Abandon waiting and seek alternative solutions",
+        "text": "Cut the line and take the printed list",
         "destination": 86,
         "requirements": [],
         "effects": []
@@ -1325,10 +1325,10 @@
   },
   {
     "id": 60,
-    "description": "Manually delivering the information involves traversing through dangerous areas of the facility. Success depends on your ability to navigate without attracting attention.",
+    "description": "You climb the stairs with the strip of paper tucked inside your sleeve. A brass plate on a door at the top bears the first address. A porter sits beside it sorting letters into pigeonholes. A canvas mail sack hangs open on a hook. The porter puts out a hand without looking up.",
     "options": [
       {
-        "text": "Proceed with caution through the high-risk areas",
+        "text": "Walk past the porter to the door behind him",
         "destination": 87,
         "requirements": [
           "VETERAN"
@@ -1336,7 +1336,7 @@
         "effects": []
       },
       {
-        "text": "Find a stealthier route to minimise risk",
+        "text": "Slip the strip into the mail sack",
         "destination": 88,
         "requirements": [],
         "effects": []
@@ -1345,10 +1345,10 @@
   },
   {
     "id": 61,
-    "description": "Exploring the facility reveals hidden research labs and documentation detailing the extent of the consciousness experiments. Each discovery adds to the complexity of your mission.",
+    "description": "You ease a jar aside and climb into a small laboratory. The jars hold rolls of paper tied with black thread. You lift a roll out and undo the knot. A plan of the ward opens across the table. Someone has pricked holes in the paper at the foot of every tank.",
     "options": [
       {
-        "text": "Gather all available information for analysis",
+        "text": "Unroll the other plans and compare the dates",
         "destination": 89,
         "requirements": [
           "SCHOLAR"
@@ -1356,7 +1356,7 @@
         "effects": []
       },
       {
-        "text": "Use the information to find weaknesses in the facility's design",
+        "text": "Lay the plan over the light and match the holes",
         "destination": 90,
         "requirements": [
           "LOGIC"
@@ -1367,16 +1367,16 @@
   },
   {
     "id": 62,
-    "description": "Attempting to unlock the cell door silently, you manage to bypass some security measures. The door slowly creaks open, granting you access to previously unreachable areas.",
+    "description": "You take the weight of the door on your palms. The latch slips free. Inside the cell a woman sits on the edge of a bed with her feet in the water. She holds a towel across her knees. A pair of white clogs stands on the threshold.",
     "options": [
       {
-        "text": "Move swiftly through the opened door to avoid detection",
+        "text": "Step into the water beside her",
         "destination": 91,
         "requirements": [],
         "effects": []
       },
       {
-        "text": "Secure the door to prevent any potential threats",
+        "text": "Wedge the door open with a clog",
         "destination": 92,
         "requirements": [],
         "effects": []
@@ -1385,10 +1385,10 @@
   },
   {
     "id": 63,
-    "description": "Investigating the locations of disappearances leads you to uncover a network of underground facilities conducting similar experiments. The scope of the conspiracy is vast.",
+    "description": "You push the red door open. The front room has no floor. A stair runs down the party wall to a landing lined with steel doors. Above each door a street name is set in blue tile. A plan of the town hangs from a nail within reach.",
     "options": [
       {
-        "text": "Map out all known facilities to strategise your next move",
+        "text": "Trace the streets on the plan from this house",
         "destination": 93,
         "requirements": [
           "LOGIC"
@@ -1396,7 +1396,7 @@
         "effects": []
       },
       {
-        "text": "Infiltrate one of the other facilities to gather more evidence",
+        "text": "Take the stairs and check the nearest doorway",
         "destination": 94,
         "requirements": [
           "VETERAN"
@@ -1407,16 +1407,16 @@
   },
   {
     "id": 64,
-    "description": "Finding others who have survived similar experiences, you form a coalition dedicated to exposing the truth. United, your efforts gain momentum.",
+    "description": "You sit at the end of the bench. The man beside you has a strip of tape behind his ear. He lays a bus timetable across your knees. Four stops have rings round them in pencil. The woman at the far end hands you the pencil and holds out her palm.",
     "options": [
       {
-        "text": "Coordinate joint operations to maximise impact",
+        "text": "Mark one stop for all four of you",
         "destination": 95,
         "requirements": [],
         "effects": []
       },
       {
-        "text": "Divide tasks based on each member's strengths",
+        "text": "Write a different stop on each palm",
         "destination": 96,
         "requirements": [],
         "effects": []
@@ -1425,10 +1425,10 @@
   },
   {
     "id": 65,
-    "description": "Planning to return to the facility with reinforcements, you prepare your strategy meticulously. Success depends on precise coordination and resource management.",
+    "description": "The driver opens the passenger door. Two road workers sit in the back with a coil of rope between them. You climb in. The driver lays a plan of the hut across the wheel. A blue line runs from the grate to a square marked 'Lift'. The depth of the shaft is written inside the square. The driver passes you a pencil.",
     "options": [
       {
-        "text": "Develop a detailed attack plan targeting key facility components",
+        "text": "Mark the blind corners on the way to the lift",
         "destination": 97,
         "requirements": [
           "ANALYTICAL",
@@ -1437,7 +1437,7 @@
         "effects": []
       },
       {
-        "text": "Gather necessary equipment and supplies for the mission",
+        "text": "Check the length of rope against the depth on the plan",
         "destination": 98,
         "requirements": [
           "RATIONALIST"
@@ -1448,10 +1448,10 @@
   },
   {
     "id": 66,
-    "description": "Reaching out to external contacts, you establish communication channels to aid in your mission. Support begins to materialise as allies join your cause.",
+    "description": "A woman answers on the first ring. 'Missing persons. Give the date you last saw them.' You hear a second receiver lift. A man says, 'Press office.' The card above the dial curls away from the glass. On the back is a list of towns with the same phone number beside each.",
     "options": [
       {
-        "text": "Organise a press conference to publicise your findings",
+        "text": "Read the towns out to the press officer",
         "destination": 99,
         "requirements": [
           "SCHOLAR"
@@ -1459,7 +1459,7 @@
         "effects": []
       },
       {
-        "text": "Coordinate with international agencies for a global response",
+        "text": "Ask the woman to connect the calls from those towns",
         "destination": 100,
         "requirements": [
           "LOGIC"

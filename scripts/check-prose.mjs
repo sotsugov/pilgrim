@@ -5,60 +5,15 @@
 //   bun run check:prose                 lines added since main
 //   bun run check:prose --all           every line of every tracked file
 //   bun run check:prose --base <ref>    lines added since <ref>
-//   bun run check:prose <file> [...]    limit the run to these files
+//   bun run check:prose <file>          limit the run to the named file
 
+import { checkCharacters, checkProse } from "../lib/prose.ts";
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 
 const TEXT_EXTENSIONS =
   /\.(md|mdc|json|ts|tsx|js|jsx|mjs|cjs|css|yml|yaml|txt)$/;
 const IGNORED_PATHS = /^(node_modules\/|convex\/_generated\/|public\/)|(^|\/)bun\.lock$/;
-
-// Rules for every text file. Written as escapes so this file passes itself.
-const CHARACTER_RULES = [
-  [/[\u2012-\u2015]/u, "en or em dash"],
-  [/[\u2018\u2019\u201C\u201D]/u, "curly quote"],
-  [/\u2026/u, "ellipsis character"],
-  [/\u00A0/u, "non-breaking space"],
-  [/\p{Extended_Pictographic}|[\u{1F1E6}-\u{1F1FF}]/u, "emoji or pictograph"],
-];
-
-const IZE_WORD = /\b[a-z]+iz(?:e|es|ed|er|ers|ing|ation|ations)\b/gi;
-const IZE_ALLOWED =
-  /^(?:re|down|over|out|under|up|mid|full)?siz|^priz|^seiz|^capsiz|^baize|^maize|^assize/i;
-
-const AMERICAN_SPELLINGS = [
-  /\b[a-z]+yz(?:e|es|ed|er|ing)\b/i,
-  /\b(?:color|favor|honor|labor|rumor|odor|harbor|armor|humor|vapor|vigor|savor|flavor|endeavor|clamor|parlor|splendor|tumor)(?:s|ed|ing|ful|less|able|ite|ites|er|ers|y)?\b/i,
-  /\b(?:neighbor|behavior)\w*\b/i,
-  /\b(?:center|centimeter|kilometer|millimeter|fiber|theater|specter|maneuver)(?:s|ed|ing)?\b/i,
-  /\b(?:somber|luster|caliber|meager|saber)\b/i,
-  /\bgray(?:s|er|ish|ing)?\b/i,
-  /\b(?:toward|afterward)\b/i,
-  /\b(?:defense|offense|pretense)(?:s|less)?\b/i,
-  /\b(?:travel|cancel|signal|label|model|level|fuel|dial)(?:ed|ing|er|ers)\b/i,
-  /\bfulfill(?!ed|ing)\w*\b/i,
-  /\benroll(?!ed|ing)\w*\b/i,
-  /\b(?:skillful|willful|marvelous|jewelry|aluminum|gotten|pajamas|mustache|cozy|aging|sulfur)\b/i,
-  /\b(?:skeptic|plow|smolder|anesthe)\w*\b/i,
-  /\b(?:artifact|catalog)(?:s|ed)?\b/i,
-  /\bmold(?:s|y|ed|ing)?\b/i,
-  /\bhone[sd]? in\b/i,
-];
-
-const SPENT_WORDS = [
-  /\bdelv(?:e|es|ed|ing)\b/i,
-  /\btapestr(?:y|ies)\b/i,
-  /\bembark\w*\b/i,
-  /\bbeckon\w*\b/i,
-  /\b(?:testament|myriad|sinister|palpable|liminal|ethereal|unfathomable|kaleidoscope)\b/i,
-  /\beeri(?:e|ly)\b/i,
-  /\b(?:surreal|visceral)\w*\b/i,
-  /\b(?:sense|feeling|mix|symphony|dance) of\b/i,
-  /\bevery second counts\b/i,
-  /\b(?:can't|cannot|couldn't|could not) help but\b/i,
-  /\bshake the feeling\b/i,
-];
 
 function git(...args) {
   try {
@@ -154,34 +109,6 @@ function markdownProse(fileLines) {
   });
 }
 
-function checkProse(text, kind) {
-  const problems = [];
-  if (/\.{3,}/.test(text)) {
-    problems.push("ellipsis");
-  }
-  if (kind === "story" && text.includes("!")) {
-    problems.push("exclamation mark");
-  }
-  for (const match of text.matchAll(IZE_WORD)) {
-    if (!IZE_ALLOWED.test(match[0])) {
-      problems.push(`American spelling "${match[0]}"`);
-    }
-  }
-  for (const pattern of AMERICAN_SPELLINGS) {
-    const match = text.match(pattern);
-    if (match) {
-      problems.push(`American spelling "${match[0]}"`);
-    }
-  }
-  for (const pattern of SPENT_WORDS) {
-    const match = text.match(pattern);
-    if (match) {
-      problems.push(`spent word or phrase "${match[0]}"`);
-    }
-  }
-  return problems;
-}
-
 const root = git("rev-parse", "--show-toplevel");
 if (!root) {
   console.error("check-prose: not inside a git repository");
@@ -222,12 +149,7 @@ for (const file of files) {
     if (added && !added.has(lineNumber)) {
       return;
     }
-    const problems = [];
-    for (const [pattern, label] of CHARACTER_RULES) {
-      if (pattern.test(rawLine)) {
-        problems.push(label);
-      }
-    }
+    const problems = checkCharacters(rawLine);
     if (proseLines) {
       problems.push(...checkProse(proseLines[index], kind));
     }

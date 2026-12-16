@@ -12,7 +12,7 @@ const sans = localFont({
 
 export const metadata: Metadata = {
   title: 'Pilgrim',
-  description: 'CYOA: Delve Deep. Decipher the Unknown. Determine Your Fate.',
+  description: 'You wake in a cell with the water rising. Somebody is watching.',
   creator: 'Igor Sotsugov',
 };
 
@@ -22,7 +22,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${sans.variable}`} suppressHydrationWarning>
+    <html lang="en-GB" className={`${sans.variable}`} suppressHydrationWarning>
       <body className="font-sans antialiased bg-background text-foreground">
         <ConvexClientProvider>
           <ThemeProvider
@@ -47,12 +47,12 @@ function Footer() {
     <footer className="mt-12 text-center p-6">
       <div className="flex justify-center space-x-4 tracking-tight">
         <a
-          className="uppercase font-semibold no-underline text-muted-foreground text-xs hover:text-foreground transition-colors"
+          className="no-underline text-muted-foreground text-xs hover:text-foreground transition-colors"
           href="https://isv.ee"
           target="_blank"
           rel="noopener noreferrer"
         >
-          A project by ISV
+          By ISV
         </a>
       </div>
     </footer>

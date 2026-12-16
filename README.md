@@ -1,54 +1,27 @@
 # Pilgrim
 
-Narrative-driven CYOA psychological thriller with a Convex-authoritative runtime:
-- **Act I**: hand-authored nodes stored in Convex (migrated from `data/destinations.json`)
-- **Act II**: endless generated scenes in the same setting (provider/model configurable)
+You wake in a cell with the water rising. Somebody is watching.
 
-## Prerequisites
+Pilgrim is a choose-your-own-adventure psychological thriller. Act I follows the scenes in [data/destinations.json](data/destinations.json). In Act II, Convex asks the configured model for the next scene after each choice.
 
-Set these environment variables (for local development, put them in `.env.local`):
+## Local setup
 
-```bash
-CONVEX_DEPLOYMENT=...
-NEXT_PUBLIC_CONVEX_URL=...
-OPENAI_API_KEY=...
-# optional
-OPENAI_MODEL=gpt-4.1-mini
-STORY_SLUG=pilgrim
-```
+1. Run `bun install` to install the dependencies.
+2. Run `bun run convex:dev` to set up the development deployment and generate the Convex client code. Keep the process running.
+3. Check that `.env.local` contains `CONVEX_DEPLOYMENT` and `NEXT_PUBLIC_CONVEX_URL` for that deployment. Set `OPENAI_API_KEY` in the Convex deployment environment for Act II. Keep the key out of the browser.
+4. In a second terminal, run `bun run seed:act1` to import the scenes and write the story settings. The script reads `STORY_SLUG` and `OPENAI_MODEL` from the local environment. Their defaults are `pilgrim` and `gpt-4.1-mini`.
+5. Run `bun dev` and open [the game](http://localhost:3000).
 
-## Setup
+## Sessions
 
-1. Generate Convex code and run Convex locally:
+Convex stores each session, the choices made and the facts carried forward. The browser keeps the session ID. A saved Act II scene stays the same when the player returns to it.
 
-```bash
-bun run convex:dev
-```
-
-2. In another terminal, migrate/seed Act I destinations and default story config:
-
-```bash
-bun run seed:act1
-```
-
-3. Start Next.js:
-
-```bash
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000).
-
-## Architecture Notes
-
-- Convex is the source of truth for sessions, choices, memory, and scene progression.
-- API keys stay in env vars only; provider/model live in Convex `storyConfigs`.
-- Generated scenes are persisted per-session and remain stable when revisited.
+The [Convex notes](convex/README.md) cover the import and how the game prepares the next scene.
 
 ## Writing
 
-All copy follows "Writing prose in Pilgrim" in `AGENTS.md`. Check new copy before committing:
+Follow [Writing prose in Pilgrim](AGENTS.md). Read each scene against the choices that lead to it. Write each option as a command of three to twelve words. The four memories in the opening dream can each run to 40 words.
 
-```bash
-bun run check:prose
-```
+Run `bun run check:prose` to check new lines or `bun run check:prose --all` to check whole files. Run `bun test` to check scene lengths and options. The tests also cover how Act II handles a draft that fails the prose check.
+
+After editing Act I, run `bun run seed:act1` against the intended deployment. This updates the scenes by ID and writes the story settings again. If the description of scene 1 changes, update [its recording](public/tts/destinations/1.mp3) as well.

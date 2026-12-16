@@ -25,9 +25,8 @@ export default function GamePage() {
   const warmCurrentScene = useAction(api.engine.warmCurrentScene);
   const [isBootstrapping, setIsBootstrapping] = useState(false);
   const [isChoosing, setIsChoosing] = useState(false);
-  const [isWarming, setIsWarming] = useState(false);
   const [choiceWaitSeconds, setChoiceWaitSeconds] = useState(0);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<'start' | 'choice' | null>(null);
   const [lastWarmKey, setLastWarmKey] = useState<string | null>(null);
 
   const sceneState = useQuery(
@@ -36,21 +35,19 @@ export default function GamePage() {
   );
 
   useEffect(() => {
-    if (!sessionId && !isBootstrapping) {
+    if (!sessionId && !isBootstrapping && error !== 'start') {
       setIsBootstrapping(true);
       startSession({})
         .then((newSessionId) => {
           setSessionId(newSessionId);
           setError(null);
         })
-        .catch((caughtError) => {
-          setError(
-            caughtError instanceof Error ? caughtError.message : 'Error',
-          );
+        .catch(() => {
+          setError('start');
         })
         .finally(() => setIsBootstrapping(false));
     }
-  }, [isBootstrapping, sessionId, setSessionId, startSession]);
+  }, [error, isBootstrapping, sessionId, setSessionId, startSession]);
 
   useEffect(() => {
     if (sessionId && sceneState === null) {
@@ -75,8 +72,8 @@ export default function GamePage() {
           sessionId,
           optionIndex,
         });
-      } catch (caughtError) {
-        setError(caughtError instanceof Error ? caughtError.message : 'Error');
+      } catch {
+        setError('choice');
       } finally {
         setIsChoosing(false);
       }
@@ -141,55 +138,32 @@ export default function GamePage() {
       return;
     }
 
-    let cancelled = false;
-    setIsWarming(true);
-    warmCurrentScene({ sessionId, maxOptions: 2 })
-      .catch(() => {
-        // Warmup is opportunistic; gameplay should continue if this fails.
-      })
-      .finally(() => {
-        if (!cancelled) {
-          setIsWarming(false);
-        }
-      });
+    void warmCurrentScene({ sessionId, maxOptions: 2 }).catch(() => {
+      // The next choice can still request its scene.
+    });
     setLastWarmKey(sceneWarmKey);
-
-    return () => {
-      cancelled = true;
-    };
   }, [lastWarmKey, sceneState, sceneWarmKey, sessionId, warmCurrentScene]);
 
-  if (isBootstrapping || (sessionId && sceneState === undefined)) {
-    return <div>Loading session...</div>;
-  }
-
-  if (!sessionId || !sceneState) {
-    return <div>Preparing simulation...</div>;
-  }
-
-  if (error) {
+  if (!sessionId && error === 'start') {
     return (
-      <div className="w-full mx-auto space-y-4">
-        <Card className="w-full">
-          <CardHeader>
-            <CardTitle className="text-xl p-2">System Interference</CardTitle>
-            <div className="p-2 break-words text-destructive">{error}</div>
-          </CardHeader>
-          <Separator />
-          <CardFooter className="py-4">
-            <Button
-              variant="outline"
-              onClick={() => {
-                clearSession();
-                setError(null);
-              }}
-            >
-              Start New Session
-            </Button>
-          </CardFooter>
-        </Card>
-      </div>
+      <Card>
+        <CardHeader>
+          <CardTitle>Session error</CardTitle>
+          <div role="alert" className="text-destructive">
+            The session could not start. Try again.
+          </div>
+        </CardHeader>
+        <CardFooter>
+          <Button variant="outline" onClick={() => setError(null)}>
+            Try again
+          </Button>
+        </CardFooter>
+      </Card>
     );
+  }
+
+  if (!sessionId || isBootstrapping || !sceneState) {
+    return <div role="status">Loading session</div>;
   }
 
   return (
@@ -204,37 +178,24 @@ export default function GamePage() {
           <div className="p-2 wrap-break-word">
             {sceneState.scene.description}
           </div>
-          <div className="px-2 text-xs text-muted-foreground uppercase tracking-wide">
+          <div className="px-2 text-xs text-muted-foreground tracking-wide">
             {sceneState.scene.act === 'act1'
-              ? 'Act I: Hand-authored'
+              ? 'Act I'
               : sceneState.scene.act === 'act2'
-                ? 'Act II: Generated'
-                : 'Terminal'}
+                ? 'Act II'
+                : 'Session ended'}
           </div>
           {isChoosing && (
             <div className="px-2 pt-2 text-xs text-muted-foreground animate-pulse">
-              Generating next scene
-              {choiceWaitSeconds > 0 ? `... ${choiceWaitSeconds}s` : '...'}
+              Loading scene
+              {choiceWaitSeconds > 0 && ` (${choiceWaitSeconds} s)`}
             </div>
           )}
-          {isChoosing && choiceWaitSeconds >= 8 && (
-            <div className="px-2 pt-1 text-xs text-amber-400">
-              Still working. Advanced model responses can take 20-30 seconds.
+          {error === 'choice' && (
+            <div role="alert" className="px-2 pt-2 text-destructive">
+              The choice could not be saved. Choose again.
             </div>
           )}
-          {!isChoosing && isWarming && (
-            <div className="px-2 pt-2 text-xs text-muted-foreground">
-              Warming next branches...
-            </div>
-          )}
-          {sceneState.scene.act === 'act2' &&
-            sceneState.generation?.usedFallback && (
-              <div className="px-2 pt-2 text-xs text-amber-400">
-                Generation fallback active (
-                {sceneState.generation.errorCode ?? 'unknown cause'}). Check
-                Convex env keys/model if this persists.
-              </div>
-            )}
         </CardHeader>
         <Separator />
         <CardContent className="space-y-4 mt-6">

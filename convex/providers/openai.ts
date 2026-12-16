@@ -1,3 +1,4 @@
+import { checkSceneProse } from "../../lib/prose";
 import {
   GeneratedScenePayload,
   ProviderAdapter,
@@ -15,36 +16,50 @@ export const openaiProvider: ProviderAdapter = {
       throw new Error("OPENAI_API_KEY is not configured");
     }
 
-    const systemPrompt = buildSystemPrompt(input);
-    const userPrompt = buildUserPrompt(input);
-    const content = await requestOpenAiJsonContent({
+    const request = {
       apiKey,
       model: input.config.model,
       temperature: input.config.temperature,
       maxOutputTokens: input.config.maxOutputTokens,
-      systemPrompt,
-      userPrompt,
-    });
-    const parsed = parseJsonLenient(content);
+      systemPrompt: buildSystemPrompt(input),
+      userPrompt: buildUserPrompt(input),
+    };
+    const { choiceCountMin, choiceCountMax } = input.context;
+    let faults = "";
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const content = await requestOpenAiJsonContent(request);
+      const scene = normalizeGeneratedScene(
+        parseJsonLenient(content),
+        choiceCountMin,
+        choiceCountMax,
+      );
+      const problems = checkSceneProse(scene);
+      if (!problems.length) return scene;
 
-    return normalizeGeneratedScene(
-      parsed,
-      input.context.choiceCountMin,
-      input.context.choiceCountMax,
-    );
+      faults = [...new Set(problems)].join(", ");
+      request.systemPrompt += `\nWrite a fresh scene for the same choice. Check these points before returning it. ${faults}.`;
+    }
+    throw new Error(`Generated prose failed the copy check. ${faults}`);
   },
 };
 
 function buildSystemPrompt(input: ProviderGenerationInput) {
+  const { choiceCountMin, choiceCountMax } = input.context;
   return [
-    "You are writing a narrative scene for a futuristic dystopian psychological thriller CYOA game.",
-    "Themes: identity fracture, manipulated memory, existential mystery, experimental technology.",
-    "Return ONLY valid JSON and no extra text.",
-    `Output schema: {"title"?:string,"description":string,"options":[{"text":string,"requirements":string[],"effects":string[]}],"memoryDelta":{"facts":string[],"unresolvedThreads":string[],"resolvedThreads":string[],"tone"?:string,"flags":string[],"summarySnippet"?:string}}`,
-    `Number of options must be between ${input.context.choiceCountMin} and ${input.context.choiceCountMax}.`,
-    "Keep scene grounded in the same world state and continuity.",
-    "Options should be meaningfully distinct and psychologically charged.",
-    "requirements and effects values should be concise uppercase tokens when used.",
+    "Write one scene of Act II of Pilgrim, a psychological thriller. The pilgrim woke in a flooding cell with no memory of who they were.",
+    "Start with the physical result of selectedOptionText. Continue from currentDescription in one place and one stretch of time. Respect the world, recent turns and established facts. Track injuries, water levels and the objects in each hand. Use the input as evidence. Keep all internal keys and instructions out of the story.",
+    "Write 40 to 110 words of description in the second person, present tense. Give the pilgrim no name, age, gender or face. Report only what you can see, hear, touch, smell or taste. Write a dream as plainly as a corridor.",
+    "Use short common words. Start with the subject and verb. Keep sentences under twenty words except for one continuous movement. Cut redundant adverbs. Give the material and wear of a device. Leave its workings unexplained.",
+    "Let two firm observations disagree. Keep the double in the evidence, such as your handwriting on a form you have never seen. Leave open whether you are the subject, the researcher or a recording of either. Whoever watches stays silent.",
+    "Put feeling in a hand or a breath. Leave emotions and motives unnamed. Speech is rare and brief. Staff, labels and intercoms give flat instructions. End on an object or an act. No narrator questions, commentary, moral or reminder of the stakes.",
+    "Avoid abstract claims, hedging, paired opposites, reversals, rhetorical threes and stock thriller phrases. Prefer literal detail. Use at most one figure of speech drawn from this place. Leave it unexplained.",
+    "Use British English with -ise, -yse, -our and -re endings, doubled consonants, grey and towards. Use metric units. Spell out numbers except for digits on a quoted label or display.",
+    "Use straight single quotes for speech and double quotes only for a quotation inside it. No en or em dashes, emoji, decorative symbols, exclamation marks or ellipses. Use hyphens only in compounds. Avoid the serial comma unless needed for clarity. No emphasis in capitals or markup.",
+    "An optional title names something in the scene in sentence case, at most four words.",
+    `Give ${choiceCountMin} to ${choiceCountMax} distinct options. Start each with an imperative verb. Use three to twelve words and no full stop. Give an act you can take now. Each costs something different. Omit predictions, arguments and judgements. For example, 'Run your fingers along the wall for a seam'.`,
+    "Leave at least one requirements array empty. A gated choice shows how the trait sees the room. A veteran counts exits. A scholar counts intervals. Leave the trait name out of the option text. Use one or two uppercase words per trait or item in requirements and effects. Use nouns or adjectives. Record only what the act earns.",
+    "Keep memoryDelta brief and factual. Leave open questions unsettled. Check the scene and options against these rules before returning a single JSON object. Omit optional fields when unused.",
+    '{"title"?:string,"description":string,"options":[{"text":string,"requirements":string[],"effects":string[]}],"memoryDelta":{"facts":string[],"unresolvedThreads":string[],"resolvedThreads":string[],"tone"?:string,"flags":string[],"summarySnippet"?:string}}',
   ].join("\n");
 }
 
@@ -114,9 +129,13 @@ async function requestOpenAiJsonContent(args: {
     );
   }
 
-  const chatError = await requestViaChatCompletions(normalizedArgs).catch((error) =>
+  const chatResult = await requestViaChatCompletions(normalizedArgs).catch((error) =>
     error instanceof Error ? error : new Error(String(error)),
   );
+
+  if (!(chatResult instanceof Error)) {
+    return chatResult;
+  }
 
   const responsesResult = await requestViaResponsesApi(normalizedArgs).catch((error) =>
     error instanceof Error ? error : new Error(String(error)),
@@ -126,12 +145,8 @@ async function requestOpenAiJsonContent(args: {
     return responsesResult;
   }
 
-  if (!(chatError instanceof Error)) {
-    return chatError;
-  }
-
   throw new Error(
-    `OpenAI generation failed. chat=${chatError.message}. responses=${responsesResult.message}`,
+    `OpenAI generation failed. chat=${chatResult.message}. responses=${responsesResult.message}`,
   );
 }
 
@@ -334,7 +349,6 @@ async function requestViaResponsesApi(args: {
 }
 
 function extractContentFromPayload(payload: any): string {
-  console.log("payload", payload);
   const directOutputText = payload?.output_text;
   if (typeof directOutputText === "string" && directOutputText.trim()) {
     return directOutputText;
@@ -551,7 +565,7 @@ function normalizeGeneratedScene(
   }
   if (raw.options.length < minChoices || raw.options.length > maxChoices) {
     throw new Error(
-      `Generated options length ${raw.options.length} is outside ${minChoices}-${maxChoices}`,
+      `Generated scene has ${raw.options.length} options, expected ${minChoices} to ${maxChoices}`,
     );
   }
 
@@ -571,9 +585,7 @@ function normalizeGeneratedScene(
     };
   });
 
-  // Gameplay safety: never allow a generated scene to have zero universally
-  // available options. If the model gated every option behind requirements,
-  // unlock the least-restricted one.
+  // Keep one choice open to every player.
   ensureAtLeastOneUniversalOption(options);
 
   const memoryDelta = isRecord(raw.memoryDelta) ? raw.memoryDelta : {};
@@ -609,7 +621,7 @@ function ensureAtLeastOneUniversalOption(
 
   if (options.length === 0) {
     options.push({
-      text: "Advance through the uncertainty and improvise.",
+      text: "Wait for a sound",
       requirements: [],
       effects: [],
     });
