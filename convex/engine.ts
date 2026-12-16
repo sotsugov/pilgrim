@@ -35,6 +35,10 @@ import { generateSceneWithProvider } from "./providers";
 import { generatedSceneValidator, generationMetaValidator } from "./validators";
 import { Id } from "./_generated/dataModel";
 
+function act2Disabled() {
+  return process.env.ACT_2_DISABLED?.trim().toLowerCase() !== "false";
+}
+
 export const startSession = mutation({
   args: {
     storySlug: v.optional(v.string()),
@@ -65,13 +69,13 @@ export const startSession = mutation({
     }
 
     if (!storyConfig) {
-      throw new Error("Unable to initialize story configuration");
+      throw new Error("Could not initialise the story configuration");
     }
 
     const startNode = await getAct1Node(ctx, storySlug, START_LEGACY_NODE_ID);
     if (!startNode) {
       throw new Error(
-        "Act I data is missing. Run the destinations migration script first.",
+        "Act I data is missing. Import it with bun run seed:act1.",
       );
     }
 
@@ -109,6 +113,8 @@ export const getCurrentScene = query({
       return null;
     }
 
+    const disabled = act2Disabled();
+    const paused = disabled && (session.act2Paused || session.currentNodeRef.kind === "act2");
     const sceneState = await resolveSceneAndOptions(ctx, session);
     const latestGenerationEvent = await loadLatestGenerationEvent(
       ctx,
@@ -116,6 +122,8 @@ export const getCurrentScene = query({
     );
 
     return {
+      act2Disabled: disabled,
+      act2Paused: paused,
       session: {
         sessionId: session._id,
         steps: session.steps,
@@ -124,7 +132,7 @@ export const getCurrentScene = query({
       },
       scene: {
         ...sceneState.scene,
-        options: sceneState.options.map((option) => ({
+        options: paused ? [] : sceneState.options.map((option) => ({
           text: option.text,
           requirements: option.requirements,
           effects: option.effects,
@@ -200,7 +208,7 @@ export const chooseOption = action({
     const sourceStep = turnState.session.steps;
     const sourceNodeKey = serializeNodeRef(turnState.session.currentNodeRef);
 
-    if (needsGeneration) {
+    if (needsGeneration && !act2Disabled()) {
       const hookKey =
         "hookKey" in selectedOption.transition
           ? selectedOption.transition.hookKey
@@ -281,8 +289,6 @@ export const chooseOption = action({
           };
         } catch (error) {
           generatedScene = buildFallbackScene({
-            hookKey,
-            selectedOptionText: selectedOption.text,
             step: turnState.session.steps + 1,
           });
 
@@ -307,11 +313,13 @@ export const chooseOption = action({
       generationMeta,
     });
 
-    // Warm a small number of next branches asynchronously to reduce the next turn latency.
-    await ctx.scheduler.runAfter(0, internal.engine.warmCurrentSceneInternal, {
-      sessionId: args.sessionId,
-      maxOptions: DEFAULT_PREFETCH_OPTIONS,
-    });
+    // Prepare the next scenes while the player reads.
+    if (!act2Disabled()) {
+      await ctx.scheduler.runAfter(0, internal.engine.warmCurrentSceneInternal, {
+        sessionId: args.sessionId,
+        maxOptions: DEFAULT_PREFETCH_OPTIONS,
+      });
+    }
 
     return { ok: true };
   },
@@ -491,7 +499,7 @@ export const commitTurnInternal = internalMutation({
     }
 
     if (session.steps !== args.expectedStep) {
-      throw new Error("Session has changed. Please retry the action.");
+      throw new Error("The session has changed. Try again.");
     }
 
     const storyConfig = await getStoryConfigBySlug(ctx, session.storySlug);
@@ -573,6 +581,11 @@ export const commitTurnInternal = internalMutation({
       selectedOption.transition.kind === "act2Hook" ||
       selectedOption.transition.kind === "act2Continue"
     ) {
+      if (act2Disabled()) {
+        // Keep the last scene and its choices available when Act II reopens.
+        await ctx.db.patch(session._id, { act2Paused: true, updatedAt: now });
+        return { ok: true };
+      }
       if (!args.generatedScene || !args.generationMeta) {
         throw new Error(
           "Generated scene payload is required for Act II transitions",
@@ -585,7 +598,7 @@ export const commitTurnInternal = internalMutation({
         optionCount > storyConfig.choiceCountMax
       ) {
         throw new Error(
-          `Generated scene has ${optionCount} options, expected ${storyConfig.choiceCountMin}-${storyConfig.choiceCountMax}`,
+          `Generated scene has ${optionCount} options, expected ${storyConfig.choiceCountMin} to ${storyConfig.choiceCountMax}`,
         );
       }
 
@@ -644,6 +657,7 @@ export const commitTurnInternal = internalMutation({
     }
 
     await ctx.db.patch(session._id, {
+      act2Paused: undefined,
       currentNodeRef: nextNodeRef,
       effects: mergedEffects,
       steps: nextStep,
@@ -709,6 +723,10 @@ async function warmCurrentSceneImpl(
   ctx: any,
   args: { sessionId: Id<"sessions">; maxOptions?: number },
 ) {
+  if (act2Disabled()) {
+    return { warmed: 0, skipped: 0, failed: 0 };
+  }
+
   const turnState = await ctx.runQuery(
     internal.engine.getTurnStateForChoiceInternal,
     { sessionId: args.sessionId },
@@ -886,7 +904,7 @@ async function resolveSceneAndOptions(ctx: any, session: any) {
       allOptions,
       session.effects,
       {
-        text: "Push forward despite missing context",
+        text: "Close your eyes",
         requirements: [],
         effects: [],
         transition: allOptions[0]?.transition ?? {
@@ -933,7 +951,7 @@ async function resolveSceneAndOptions(ctx: any, session: any) {
       allOptions,
       session.effects,
       {
-        text: "Advance through the noise and improvise",
+        text: "Wait for a sound",
         requirements: [],
         effects: [],
         transition: {
@@ -1045,8 +1063,7 @@ function ensureAtLeastOneAvailableOption(
   }
 
   if (options.length > 0) {
-    // Force-unlock the least-restricted generated/authored option so the
-    // player can always proceed.
+    // Open the choice with the fewest requirements.
     let bestIndex = 0;
     for (let index = 1; index < options.length; index += 1) {
       if (options[index].requirements.length < options[bestIndex].requirements.length) {

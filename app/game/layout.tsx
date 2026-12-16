@@ -23,7 +23,7 @@ export default function GameLayout({
       <header className="w-full">
         <div className="container mx-auto p-4 flex justify-between items-center animate-fade-down">
           <Link href="/" className="flex items-center">
-            <div className="font-semibold tracking-wide uppercase">Pilgrim</div>
+            <div className="font-semibold tracking-wide">Pilgrim</div>
           </Link>
           <Button variant={'outline'} onClick={handleReset}>
             Reset

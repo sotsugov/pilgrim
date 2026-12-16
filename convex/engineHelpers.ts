@@ -92,11 +92,11 @@ export function mergeMemory(
     flags: [],
   };
 
-  const summaryLine =
-    memoryDelta.summarySnippet ??
-    `Choice: ${args.choiceText}. Effects: ${
-      args.appliedEffects.length > 0 ? args.appliedEffects.join(", ") : "none"
-    }.`;
+  const summaryLine = memoryDelta.summarySnippet ?? (
+    args.appliedEffects.length
+      ? `${args.choiceText} [${args.appliedEffects.join(", ")}]`
+      : args.choiceText
+  );
 
   return {
     rollingSummary: mergeSummary(current.rollingSummary, summaryLine),
@@ -147,75 +147,54 @@ export function simpleHash(value: string) {
 }
 
 export function buildFallbackScene(args: {
-  hookKey?: string;
-  selectedOptionText: string;
   step: number;
 }): GeneratedScenePayload {
-  const hook = args.hookKey ? ` (${args.hookKey})` : "";
-  const selected = args.selectedOptionText.trim();
-  const stepTag = `step ${args.step}`;
-
-  const primaryChoiceText =
-    args.step % 2 === 0
-      ? "Re-route through maintenance shafts and trust your instincts"
-      : "Trace the distortion source before committing to a direction";
-  const secondaryChoiceText =
-    args.step % 2 === 0
-      ? "Anchor yourself with sensory checks and proceed carefully"
-      : "Leverage your recovered patterns to force a coherent route";
+  const recording = args.step % 2 === 0;
+  const fact = recording
+    ? "You hear your own breathing while you hold your breath."
+    : "You hear a second beat between the beats of your pulse.";
 
   return {
-    title: "Signal Distortion",
-    description: `A burst of static tears across your perception${hook}. At ${stepTag}, the facility's lights pulse in impossible rhythms while the consequences of "${selected}" reverberate through the corridors. You force your breathing into rhythm and pick a direction through the noise.`,
+    title: recording ? "The click" : "The second beat",
+    description: recording
+      ? "You hear the last few seconds over again. There is a click at the end this time. You draw breath and hold it. Close to your left ear you go on breathing. A voice says, 'Mark the end of the take.' You feel the words against your teeth."
+      : "The sound cuts out in the middle of a breath. You press two fingers under your jaw. Each beat of your pulse comes through twice. The second beat gets fainter as you turn your head. You hold still. It comes up on the other side.",
     options: [
       {
-        text: primaryChoiceText,
+        text: recording ? "Speak over the voice" : "Turn towards the second beat",
         requirements: [],
         effects: [],
       },
       {
-        text: secondaryChoiceText,
+        text: recording
+          ? "Count the breaths between clicks"
+          : "Tap the interval out on your wrist",
         requirements: [],
         effects: ["ANALYTICAL", "CURIOUS"],
       },
     ],
     memoryDelta: {
-      facts: [`fallback_step_${args.step}`],
-      unresolvedThreads: ["signal_distortion"],
+      facts: [fact],
+      unresolvedThreads: [recording ? "The recorded voice" : "The second beat"],
       resolvedThreads: [],
       flags: ["GENERATION_FALLBACK"],
-      summarySnippet: `A signal distortion interrupted generation after: ${args.selectedOptionText}.`,
+      summarySnippet: fact,
     },
   };
 }
 
 export function terminalScene(code: string): TerminalScene {
-  if (code === "GAME_OVER") {
-    return {
-      kind: "terminal",
-      code,
-      title: "The Void",
-      description:
-        "Our inevitable end is not tragic; it is the merciful curtain fall on a grotesque performance none of us volunteered to give.",
-      options: [
-        {
-          text: "Begin anew",
-          requirements: [],
-          effects: [RESET_EFFECT],
-        },
-      ],
-    };
-  }
-
+  const gameOver = code === "GAME_OVER";
   return {
     kind: "terminal",
     code,
-    title: "End of Sequence",
-    description:
-      "The thread of this run has reached a terminal state. What remains is what you carry into the next attempt.",
+    title: gameOver ? "The earpiece" : "The tape",
+    description: gameOver
+      ? "You feel the hard rim of the earpiece against your skin. Someone peels the tape away, a little at a time. You hear the bed springs take a weight beside you. A thumb presses down on each of your eyelids in turn."
+      : "You hear a reel turn in the dark. The loose end of the tape strikes the case with each turn. A switch clicks under your thumb. The reel stops. You take your hand away and another thumb settles in the hollow of the switch.",
     options: [
       {
-        text: "Begin anew",
+        text: "Open your eyes",
         requirements: [],
         effects: [RESET_EFFECT],
       },
