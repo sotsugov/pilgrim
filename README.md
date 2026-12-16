@@ -30,4 +30,4 @@ Follow [Writing prose in Pilgrim](AGENTS.md). Read each scene against the choice
 
 Run `bun run check:prose` to check new lines or `bun run check:prose --all` to check whole files. Run `bun test` to check scene lengths and options. The tests also cover how Act II handles a draft that fails the prose check.
 
-After editing Act I, run `bun run seed:act1` against the intended deployment. This updates the scenes by ID and writes the story settings again. If the description of scene 1 changes, update [its recording](public/tts/destinations/1.mp3) as well.
+After editing Act I, run `bun run seed:act1` against the intended deployment. This updates the scenes by ID and writes the story settings again.

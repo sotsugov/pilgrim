@@ -13,7 +13,6 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
-import { AudioPlayerButton } from '@/components/audio-player';
 import { Button } from '@/components/ui/button';
 
 export default function GamePage() {
@@ -115,8 +114,7 @@ export default function GamePage() {
       window.clearInterval(timer);
     };
   }, [isChoosing]);
-  const legacyId =
-    sceneState?.scene.kind === 'act1' ? sceneState.scene.legacyId : undefined;
+
   const sceneWarmKey =
     sessionId && sceneState
       ? `${sessionId}:${sceneState.session.steps}:${sceneState.scene.kind}:${
@@ -248,12 +246,11 @@ export default function GamePage() {
           </div>
         </CardContent>
         <Separator />
-        <CardFooter className="flex justify-between items-center py-4">
+        <CardFooter className="py-4">
           <div className="text-muted items-start">
             <div>Steps: {sceneState.session.steps}</div>
             <div>Effects: {sceneState.session.effects.length}</div>
           </div>
-          <AudioPlayerButton destinationId={legacyId} />
         </CardFooter>
       </Card>
     </div>
