@@ -2,6 +2,8 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import type { Id } from '@/convex/_generated/dataModel';
 
+export const SESSION_STORAGE_KEY = 'pilgrim-session-storage';
+
 interface SessionStore {
   sessionId: Id<'sessions'> | null;
   setSessionId: (sessionId: Id<'sessions'>) => void;
@@ -16,7 +18,7 @@ export const useSessionStore = create<SessionStore>()(
       clearSession: () => set({ sessionId: null }),
     }),
     {
-      name: 'pilgrim-session-storage',
+      name: SESSION_STORAGE_KEY,
       storage: createJSONStorage(() => localStorage),
     },
   ),

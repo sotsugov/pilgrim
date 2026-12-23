@@ -1,10 +1,6 @@
-import { Id } from "./_generated/dataModel";
-import { Doc } from "./_generated/dataModel";
-import {
-  GAME_OVER_EFFECT,
-  RESET_EFFECT,
-} from "./engineConstants";
-import { GeneratedScenePayload } from "./providers/types";
+import type { Doc, Id } from "./_generated/dataModel";
+import { GAME_OVER_EFFECT, RESET_EFFECT } from "./engineConstants";
+import type { GeneratedScenePayload } from "./providers/types";
 
 export type Act1Transition =
   | { kind: "act1"; legacyId: number }
@@ -19,8 +15,6 @@ export type ResolvedOption = {
 };
 
 export type TerminalScene = {
-  kind: "terminal";
-  code: string;
   title: string;
   description: string;
   options: Array<{ text: string; requirements: string[]; effects: string[] }>;
@@ -44,8 +38,8 @@ export function applyEffects(currentEffects: string[], appliedEffects: string[])
   return uniqueStrings([...currentEffects, ...appliedEffects]);
 }
 
-export function isGameOver(effects: string[], explicitGameOver = false): boolean {
-  return explicitGameOver || effects.includes(GAME_OVER_EFFECT);
+export function isGameOver(effects: string[]): boolean {
+  return effects.includes(GAME_OVER_EFFECT);
 }
 
 export function defaultMemoryState() {
@@ -81,7 +75,6 @@ export function mergeMemory(
     choiceText: string;
     appliedEffects: string[];
     memoryDelta?: GeneratedScenePayload["memoryDelta"];
-    memoryWindowSize: number;
   },
 ) {
   const memoryDelta = args.memoryDelta ?? {
@@ -114,7 +107,6 @@ export function mergeMemory(
     ]).slice(-40),
     tone: memoryDelta.tone ?? current.tone,
     flags: uniqueStrings([...current.flags, ...memoryDelta.flags]).slice(-40),
-    recentTurnIds: current.recentTurnIds.slice(-args.memoryWindowSize),
   };
 }
 
@@ -185,8 +177,6 @@ export function buildFallbackScene(args: {
 export function terminalScene(code: string): TerminalScene {
   const gameOver = code === "GAME_OVER";
   return {
-    kind: "terminal",
-    code,
     title: gameOver ? "The earpiece" : "The tape",
     description: gameOver
       ? "You feel the hard rim of the earpiece against your skin. Someone peels the tape away, a little at a time. You hear the bed springs take a weight beside you. A thumb presses down on each of your eyelids in turn."
