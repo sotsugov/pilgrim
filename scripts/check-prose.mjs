@@ -93,11 +93,15 @@ function kindOf(file) {
 // Blanks out fenced blocks, inline code and link targets, which hold
 // identifiers and quoted counter-examples.
 function markdownProse(fileLines, file) {
-  // Next.js rewrites these blocks when the development server starts.
+  // Next.js and Convex rewrite these blocks when a development server starts.
   if (file === "AGENTS.md") {
-    for (const name of ["rules", "upgrade"]) {
-      const start = fileLines.indexOf(`<!-- BEGIN:nextjs-agent-${name} -->`);
-      const end = fileLines.indexOf(`<!-- END:nextjs-agent-${name} -->`, start + 1);
+    for (const name of [
+      "nextjs-agent-rules",
+      "nextjs-agent-upgrade",
+      "convex-agent-rules",
+    ]) {
+      const start = fileLines.indexOf(`<!-- BEGIN:${name} -->`);
+      const end = fileLines.indexOf(`<!-- END:${name} -->`, start + 1);
       if (start >= 0 && end > start) fileLines.fill("", start, end + 1);
     }
   }
