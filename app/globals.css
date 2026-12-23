@@ -61,7 +61,7 @@ body {
   transition: opacity 280ms ease;
 }
 
-[dir='rtl'] :is(.room, .arrow) {
+[dir='rtl'] :is(.room, .arrow, .rule) {
   scale: -1 1;
 }
 
@@ -225,9 +225,13 @@ footer a {
 main {
   flex: 1;
   display: flex;
+  padding-block: clamp(1.5rem, 5.5svh, 5rem) 2rem;
+  padding-inline: var(--inset) var(--edge);
+}
+
+main:has(.intro) {
   align-items: center;
   padding-block: 2rem;
-  padding-inline: var(--inset) var(--edge);
 }
 
 .intro {
@@ -279,11 +283,15 @@ main {
   transition: translate 210ms var(--ease-out);
 }
 
-.scene {
+/* The scene hangs from a fixed line, so its height never moves the text. */
+.game {
   container-type: inline-size;
   width: min(51vw, 42rem);
-  outline: none;
   overflow-wrap: anywhere;
+}
+
+.scene {
+  outline: none;
 }
 
 .progress {
@@ -297,23 +305,19 @@ main {
   font-variant-numeric: tabular-nums;
 }
 
-.progress > :first-child {
-  display: flex;
-  flex: 1 0 auto;
-  align-items: center;
-  gap: inherit;
+.progress h1 {
   color: var(--foreground);
   font-weight: 550;
 }
 
-.progress > :first-child::after {
-  content: '';
-  height: 1px;
+.rule {
   flex: 1;
+  height: 1px;
+  overflow: hidden;
   background: var(--line);
 }
 
-.scene > h1 {
+.scene > :is(h1, h2) {
   font-size: clamp(2.25rem, 4vw, 3.5rem);
   line-height: 1.18;
   letter-spacing: -0.04em;
@@ -333,6 +337,7 @@ main {
 .scene [role='alert'] {
   color: var(--error);
   margin-top: 1rem;
+  scroll-margin-block: 1.5rem;
 }
 
 .choices {
@@ -381,20 +386,11 @@ main {
   color: var(--muted);
 }
 
-.requirement {
-  display: block;
-  font-size: 0.75rem;
-  font-weight: 550;
-  color: var(--muted);
-  letter-spacing: 0.1em;
-  margin-bottom: 0.25rem;
-}
-
-.choice:disabled {
+.choice[aria-disabled='true'] {
   cursor: wait;
 }
 
-.choice:disabled[data-selected='false'] {
+.choice[aria-disabled='true'][data-selected='false'] {
   opacity: 0.6;
 }
 
@@ -421,11 +417,11 @@ main {
     opacity: 0.82;
   }
 
-  .choice:enabled:hover {
+  .choice[aria-disabled='false']:hover {
     border-color: var(--muted);
   }
 
-  .choice:enabled:hover kbd {
+  .choice[aria-disabled='false']:hover kbd {
     background: var(--foreground);
     color: var(--background);
   }
@@ -436,7 +432,7 @@ main {
     --inset: 7vw;
   }
 
-  .scene {
+  .game {
     width: 58vw;
   }
 }
@@ -451,7 +447,7 @@ main {
     padding: 1.5rem var(--edge);
   }
 
-  .scene {
+  .game {
     width: min(100%, 38rem);
   }
 
@@ -486,8 +482,12 @@ main {
 }
 
 @container (width < 16rem) {
-  .progress > :first-child {
+  .progress h1 {
     flex-basis: 100%;
+  }
+
+  .rule {
+    display: none;
   }
 
   .choice {
@@ -627,6 +627,15 @@ main {
   }
 }
 
+@keyframes sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(300%);
+  }
+}
+
 @keyframes depart {
   to {
     opacity: 0;
@@ -635,7 +644,7 @@ main {
 }
 
 ::view-transition-old(.depart) {
-  animation: depart 130ms var(--ease-out) both;
+  animation: depart 110ms var(--ease-out) both;
 }
 
 .intro h1 {
@@ -656,9 +665,10 @@ main {
   --rise: 2px;
 }
 
+/* Both scenes share a line. Wait for the old text to clear it. */
 .scene {
-  --duration: 235ms;
-  --delay: 45ms;
+  --duration: 215ms;
+  --delay: 95ms;
   --rise: 2px;
 }
 
@@ -694,7 +704,7 @@ main {
 @media (prefers-reduced-motion: reduce) {
   .intro > *,
   .scene {
-    transition: opacity 120ms ease;
+    transition: opacity 120ms ease var(--delay);
   }
 }
 
@@ -707,8 +717,19 @@ main {
   .action:active:not(:focus-visible),
   .reset-dialog button:active:not(:focus-visible),
   .controls > button:enabled:active:not(:focus-visible),
-  .choice:enabled:active:not(:focus-visible) kbd {
+  .choice[aria-disabled='false']:active:not(:focus-visible) kbd {
     scale: 0.98;
+  }
+
+  /* A light runs along the rule while the next scene loads. Short waits end
+     before it starts. */
+  .rule[data-waiting='true']::after {
+    content: '';
+    display: block;
+    width: 33.34%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, var(--foreground), transparent);
+    animation: sweep 1800ms linear 400ms infinite both;
   }
 
   .controls > button svg {
@@ -750,7 +771,7 @@ main {
       rotate: 15deg;
     }
 
-    :is(.action, .choice:enabled):hover .arrow {
+    :is(.action, .choice[aria-disabled='false']):hover .arrow {
       translate: var(--shift);
     }
   }

@@ -6,11 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
     "check:prose": "bun run ./scripts/check-prose.mjs",
+    "check": "bun run typecheck && bun run check:prose && bun test",
     "convex:dev": "convex dev",
     "convex:codegen": "convex dev --once",
-    "seed:act1": "bun run ./scripts/migrate-destinations.mjs"
+    "seed:act1": "convex run seed:act1 --push"
   },
   "dependencies": {
     "convex": "^1.51.2",

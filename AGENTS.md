@@ -86,7 +86,7 @@ A light that was green stays green. If the pilgrim holds a gun, an earlier scene
 - An option is an act the pilgrim can take now. Start with an imperative verb. Three to twelve words, no full stop.
 - State the act. Leave out its likely outcome and any argument for it.
 - Each option should cost something different. If two options lead to the same scene for the same reason, cut one.
-- A trait-gated option sounds like that trait's way of seeing. The veteran counts exits; the scholar counts intervals. Leave the trait's name out of the text, since the interface shows it.
+- A trait-gated option sounds like that trait's way of seeing. The veteran counts exits; the scholar counts intervals. Leave the trait's name out of the text. Players never see trait names.
 - The opening dream is the exception. There an option is a memory to claim, written as a short scene of up to 40 words and held to the same rules as any other.
 - Trait and item tokens are uppercase nouns or adjectives of one or two words: `VETERAN`, `PIPE`.
 
@@ -105,7 +105,7 @@ Sentence case, four words at most, naming something in the scene.
 
 ### Generated scenes
 
-The system prompt in `convex/providers/openai.ts` is copy, and so is every scene it produces. The prompt must carry a condensed form of this guide: the voice, the mechanics, the option format and the hard rules. When the guide changes, change the prompt to match. Fallback scenes and injected options in `convex/engineHelpers.ts` and `convex/engine.ts` follow the same rules.
+The system prompt in `convex/providers/openai.ts` is copy, and so is every scene it produces. The prompt must carry a condensed form of this guide: the voice, the mechanics, the option format and the hard rules. When the guide changes, change the prompt to match. Fallback scenes in `convex/engineHelpers.ts` and injected options in `convex/story.ts` follow the same rules.
 
 ### Docs, comments and commits
 
@@ -227,3 +227,21 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+<!-- BEGIN:convex-agent-rules -->
+
+## This is NOT the Convex you know
+
+<!-- prettier-ignore -->
+This version of Convex may differ from your training data: APIs, conventions and
+recommended components may all have changed. Before writing any Convex code,
+read `node_modules/convex/docs/what-to-use-when.md` first, then the relevant
+guide in `node_modules/convex/docs/`. They match the installed version.
+
+`node_modules/convex/docs/index.md` lists every page.
+
+`npx convex dev` adds this block back if it's removed, so commit it with your
+work.
+
+<!-- To turn this off, run npx convex ai-files disable. -->
+<!-- END:convex-agent-rules -->

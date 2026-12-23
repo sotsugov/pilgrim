@@ -94,258 +94,188 @@ function buildUserPrompt(input: ProviderGenerationInput) {
   );
 }
 
-async function requestOpenAiJsonContent(args: {
+type OpenAiRequest = {
   apiKey: string;
   model: string;
   temperature: number;
   maxOutputTokens: number;
   systemPrompt: string;
   userPrompt: string;
-}) {
-  const normalizedArgs = {
-    ...args,
-    maxOutputTokens: isGpt5Model(args.model)
-      ? Math.max(args.maxOutputTokens, 1800)
-      : args.maxOutputTokens,
-  };
+};
 
-  if (isGpt5Model(args.model)) {
-    const responsesResult = await requestViaResponsesApi(normalizedArgs).catch(
-      (error) => (error instanceof Error ? error : new Error(String(error))),
-    );
-    if (!(responsesResult instanceof Error)) {
-      return responsesResult;
-    }
+type Payload = Record<string, unknown>;
 
-    const chatResult = await requestViaChatCompletions(normalizedArgs).catch(
-      (error) => (error instanceof Error ? error : new Error(String(error))),
-    );
-    if (!(chatResult instanceof Error)) {
-      return chatResult;
-    }
-
-    throw new Error(
-      `OpenAI generation failed. responses=${responsesResult.message}. chat=${chatResult.message}`,
-    );
+class OpenAiHttpError extends Error {
+  constructor(
+    readonly status: number,
+    detail: string,
+  ) {
+    super(`OpenAI request failed (${status}): ${detail}`);
   }
+}
 
-  const chatResult = await requestViaChatCompletions(normalizedArgs).catch((error) =>
-    error instanceof Error ? error : new Error(String(error)),
-  );
-
-  if (!(chatResult instanceof Error)) {
-    return chatResult;
-  }
-
-  const responsesResult = await requestViaResponsesApi(normalizedArgs).catch((error) =>
-    error instanceof Error ? error : new Error(String(error)),
-  );
-
-  if (!(responsesResult instanceof Error)) {
-    return responsesResult;
-  }
-
-  throw new Error(
-    `OpenAI generation failed. chat=${chatResult.message}. responses=${responsesResult.message}`,
+// Another payload can fix a rejected parameter or an empty reply. It cannot fix
+// a bad key, a spent quota or an outage.
+function canTryNextPayload(error: unknown) {
+  return (
+    !(error instanceof OpenAiHttpError) ||
+    error.status === 400 ||
+    error.status === 404
   );
 }
 
-async function requestViaChatCompletions(args: {
-  apiKey: string;
-  model: string;
-  temperature: number;
-  maxOutputTokens: number;
-  systemPrompt: string;
-  userPrompt: string;
-}) {
-  const basePayload = {
+async function requestOpenAiJsonContent(request: OpenAiRequest) {
+  const gpt5 = isGpt5Model(request.model);
+  const args = gpt5
+    ? { ...request, maxOutputTokens: Math.max(request.maxOutputTokens, 1800) }
+    : request;
+  const chat = { name: "chat", send: requestViaChatCompletions };
+  const responses = { name: "responses", send: requestViaResponsesApi };
+
+  const failures: string[] = [];
+  for (const { name, send } of gpt5 ? [responses, chat] : [chat, responses]) {
+    try {
+      return await send(args);
+    } catch (error) {
+      if (!canTryNextPayload(error)) throw error;
+      failures.push(`${name}=${errorMessage(error)}`);
+    }
+  }
+  throw new Error(`OpenAI generation failed. ${failures.join(". ")}`);
+}
+
+async function firstContent(
+  payloads: Payload[],
+  request: (payload: Payload) => Promise<string>,
+) {
+  let lastError: unknown;
+  for (const payload of payloads) {
+    try {
+      return await request(payload);
+    } catch (error) {
+      if (!canTryNextPayload(error)) throw error;
+      lastError = error;
+    }
+  }
+  throw lastError;
+}
+
+async function postOpenAi(url: string, apiKey: string, payload: Payload) {
+  for (let attempt = 0; ; attempt += 1) {
+    const response = await fetch(url, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload),
+    });
+    if (response.ok) return response.json();
+
+    const { status } = response;
+    if (attempt === 0 && (status === 429 || status >= 500)) {
+      await sleep(500);
+      continue;
+    }
+    throw new OpenAiHttpError(status, (await response.text()).slice(0, 400));
+  }
+}
+
+async function requestViaChatCompletions(args: OpenAiRequest) {
+  const { maxOutputTokens } = args;
+  const base = {
     model: args.model,
     messages: [
       { role: "system", content: args.systemPrompt },
       { role: "user", content: args.userPrompt },
     ],
   };
-  const basePayloadWithTemperature = {
-    ...basePayload,
-    temperature: args.temperature,
-  };
+  const json = { response_format: { type: "json_object" } };
 
-  const attempts: Array<Record<string, unknown>> = isGpt5Model(args.model)
+  const payloads: Payload[] = isGpt5Model(args.model)
     ? [
-      {
-        ...basePayload,
-        max_completion_tokens: args.maxOutputTokens,
-        response_format: { type: "json_object" },
-      },
-      {
-        ...basePayload,
-        max_completion_tokens: Math.max(args.maxOutputTokens * 2, 2400),
-      },
-    ]
-    : [
-      {
-        ...basePayloadWithTemperature,
-        max_completion_tokens: args.maxOutputTokens,
-        response_format: { type: "json_object" },
-      },
-      {
-        ...basePayload,
-        max_completion_tokens: args.maxOutputTokens,
-      },
-      {
-        ...basePayload,
-        max_completion_tokens: args.maxOutputTokens,
-        response_format: { type: "json_object" },
-      },
-      {
-        ...basePayload,
-        max_tokens: args.maxOutputTokens,
-      },
-      {
-        ...basePayload,
-        max_tokens: args.maxOutputTokens,
-        response_format: { type: "json_object" },
-      },
-      {
-        ...basePayload,
-        max_completion_tokens: Math.max(args.maxOutputTokens * 2, 2200),
-      },
-    ];
-
-  let lastError: Error | null = null;
-  for (const attempt of attempts) {
-    try {
-      const response = await fetch(OPENAI_CHAT_COMPLETIONS_URL, {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${args.apiKey}`,
-          "Content-Type": "application/json",
+        { ...base, max_completion_tokens: maxOutputTokens, ...json },
+        {
+          ...base,
+          max_completion_tokens: Math.max(maxOutputTokens * 2, 2400),
         },
-        body: JSON.stringify(attempt),
-      });
+      ]
+    : [
+        {
+          ...base,
+          temperature: args.temperature,
+          max_completion_tokens: maxOutputTokens,
+          ...json,
+        },
+        { ...base, max_completion_tokens: maxOutputTokens },
+        { ...base, max_completion_tokens: maxOutputTokens, ...json },
+        { ...base, max_tokens: maxOutputTokens },
+        { ...base, max_tokens: maxOutputTokens, ...json },
+        {
+          ...base,
+          max_completion_tokens: Math.max(maxOutputTokens * 2, 2200),
+        },
+      ];
 
-      if (!response.ok) {
-        const errorText = await response.text();
-        throw new Error(
-          `OpenAI request failed (${response.status}): ${errorText.slice(0, 400)}`,
-        );
-      }
-
-      const payload = await response.json();
-      const content = extractContentFromPayload(payload);
-      if (!content) {
-        throw buildNoContentError("chat", payload);
-      }
-
-      return content;
-    } catch (error) {
-      lastError = error instanceof Error ? error : new Error(String(error));
-    }
-  }
-
-  throw (
-    lastError ??
-    new Error("OpenAI chat/completions failed with an unknown error")
-  );
+  return firstContent(payloads, async (payload) => {
+    const reply = await postOpenAi(
+      OPENAI_CHAT_COMPLETIONS_URL,
+      args.apiKey,
+      payload,
+    );
+    const content = extractContentFromPayload(reply);
+    if (!content) throw buildNoContentError("chat", reply);
+    return content;
+  });
 }
 
-async function requestViaResponsesApi(args: {
-  apiKey: string;
-  model: string;
-  temperature: number;
-  maxOutputTokens: number;
-  systemPrompt: string;
-  userPrompt: string;
-}) {
-  const baseInput = [
-    {
-      role: "system",
-      content: [{ type: "input_text", text: args.systemPrompt }],
-    },
-    {
-      role: "user",
-      content: [{ type: "input_text", text: args.userPrompt }],
-    },
-  ];
-
-  const basePayload = {
+async function requestViaResponsesApi(args: OpenAiRequest) {
+  const base = {
     model: args.model,
-    input: baseInput,
+    input: [
+      {
+        role: "system",
+        content: [{ type: "input_text", text: args.systemPrompt }],
+      },
+      {
+        role: "user",
+        content: [{ type: "input_text", text: args.userPrompt }],
+      },
+    ],
     max_output_tokens: args.maxOutputTokens,
-    reasoning: isGpt5Model(args.model) ? { effort: "low" } : undefined,
   };
-  const basePayloadWithTemperature = {
-    ...basePayload,
-    temperature: args.temperature,
-  };
+  const json = { text: { format: { type: "json_object" } } };
+  const { temperature } = args;
 
-  const attempts: Array<Record<string, unknown>> = isGpt5Model(args.model)
+  const payloads: Payload[] = isGpt5Model(args.model)
     ? [
-      {
-        ...basePayload,
-        text: { format: { type: "json_object" } },
-      },
-      {
-        ...basePayload,
-        max_output_tokens: Math.max(args.maxOutputTokens * 2, 2400),
-      },
-    ]
-    : [
-      {
-        ...basePayloadWithTemperature,
-        text: { format: { type: "json_object" } },
-      },
-      {
-        ...basePayload,
-        text: { format: { type: "json_object" } },
-      },
-      {
-        ...basePayloadWithTemperature,
-      },
-      {
-        ...basePayload,
-      },
-    ];
-
-  let lastError: Error | null = null;
-  for (const attempt of attempts) {
-    try {
-      const response = await fetch(OPENAI_RESPONSES_URL, {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${args.apiKey}`,
-          "Content-Type": "application/json",
+        { ...base, reasoning: { effort: "low" }, ...json },
+        {
+          ...base,
+          reasoning: { effort: "low" },
+          max_output_tokens: Math.max(args.maxOutputTokens * 2, 2400),
         },
-        body: JSON.stringify(attempt),
-      });
+      ]
+    : [
+        { ...base, temperature, ...json },
+        { ...base, ...json },
+        { ...base, temperature },
+        base,
+      ];
 
-      if (!response.ok) {
-        const errorText = await response.text();
-        throw new Error(
-          `OpenAI responses request failed (${response.status}): ${errorText.slice(0, 400)}`,
-        );
-      }
+  return firstContent(payloads, async (payload) => {
+    const reply = await resolvePossiblyIncompleteResponsePayload(
+      args.apiKey,
+      await postOpenAi(OPENAI_RESPONSES_URL, args.apiKey, payload),
+    );
+    const content = extractContentFromPayload(reply);
+    if (!content) throw buildNoContentError("responses", reply);
+    return content;
+  });
+}
 
-      const payload = await response.json();
-      const resolvedPayload = await resolvePossiblyIncompleteResponsePayload(
-        args.apiKey,
-        payload,
-      );
-      const content = extractContentFromPayload(resolvedPayload);
-      if (!content) {
-        throw buildNoContentError("responses", resolvedPayload);
-      }
-
-      return content;
-    } catch (error) {
-      lastError = error instanceof Error ? error : new Error(String(error));
-    }
-  }
-
-  throw (
-    lastError ??
-    new Error("OpenAI responses API failed with an unknown error")
-  );
+function errorMessage(error: unknown) {
+  return error instanceof Error ? error.message : String(error);
 }
 
 function extractContentFromPayload(payload: any): string {

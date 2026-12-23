@@ -6,8 +6,10 @@ import type { Metadata } from 'next';
 import './globals.css';
 import localFont from 'next/font/local';
 
+// Latin subset of Inter 4.001. The README has the command that made it.
 const sans = localFont({
-  src: '../public/fonts/InterVariable.ttf',
+  src: './fonts/inter-latin.woff2',
+  weight: '100 900',
   display: 'swap',
   variable: '--font-inter',
 });

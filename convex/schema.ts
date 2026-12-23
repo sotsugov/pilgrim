@@ -68,8 +68,7 @@ export default defineSchema({
     resultNodeRef: nodeRefValidator,
     createdAt: v.number(),
   })
-    .index("by_session_step", ["sessionId", "step"])
-    .index("by_session", ["sessionId"]),
+    .index("by_session_step", ["sessionId", "step"]),
 
   generatedNodes: defineTable({
     sessionId: v.id("sessions"),
@@ -84,8 +83,7 @@ export default defineSchema({
     originHookKey: v.optional(v.string()),
     createdAt: v.number(),
   })
-    .index("by_session_sequence", ["sessionId", "sequence"])
-    .index("by_session", ["sessionId"]),
+    .index("by_session_sequence", ["sessionId", "sequence"]),
 
   sessionMemories: defineTable({
     sessionId: v.id("sessions"),
@@ -123,9 +121,11 @@ export default defineSchema({
     generationMeta: generationMetaValidator,
     createdAt: v.number(),
     expiresAt: v.number(),
+    // Kept for rows saved before turns deleted their prepared scenes.
     consumedAt: v.optional(v.number()),
-  })
-    .index("by_session", ["sessionId"])
-    .index("by_session_source_option", ["sessionId", "sourceStep", "optionIndex"])
-    .index("by_session_step", ["sessionId", "sourceStep"]),
+  }).index("by_session_source_option", [
+    "sessionId",
+    "sourceStep",
+    "optionIndex",
+  ]),
 });

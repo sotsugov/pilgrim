@@ -118,3 +118,40 @@ test("a second failure passes control to the engine fallback", async () => {
   await expect(generate("gpt-4.1-mini")).rejects.toThrow("copy check");
   expect(requests).toHaveLength(2);
 });
+
+function mockFailures(...replies) {
+  process.env.OPENAI_API_KEY = "test";
+  let requests = 0;
+  globalThis.fetch = async () => {
+    const reply = replies[Math.min(requests, replies.length - 1)];
+    requests += 1;
+    return typeof reply === "number"
+      ? new Response("refused", { status: reply })
+      : Response.json({
+          choices: [{ message: { content: JSON.stringify(reply) } }],
+        });
+  };
+  return () => requests;
+}
+
+test("a refused key ends the attempt after one request", async () => {
+  const requests = mockFailures(401);
+  await expect(generate("gpt-4.1-mini")).rejects.toThrow("401");
+  expect(requests()).toBe(1);
+});
+
+test("a rate limit gets one more request", async () => {
+  const recovered = mockFailures(429, draft);
+  expect((await generate("gpt-4.1-mini")).title).toBe(draft.title);
+  expect(recovered()).toBe(2);
+
+  const limited = mockFailures(429);
+  await expect(generate("gpt-4.1-mini")).rejects.toThrow("429");
+  expect(limited()).toBe(2);
+});
+
+test("a rejected parameter moves on to the next payload", async () => {
+  const requests = mockFailures(400, draft);
+  expect((await generate("gpt-4.1-mini")).title).toBe(draft.title);
+  expect(requests()).toBe(2);
+});
